@@ -91,6 +91,27 @@ Run the [teaching experiment](experiments/route_words/experiment_route_word_teac
 python -X utf8 experiments/route_words/experiment_route_word_teaching.py
 ```
 
+### Bayesian predictions for an unfamiliar route word
+
+This standalone probe exposes the learner's probability for each candidate meaning before and after demonstrations. It starts with a uniform prior of 12.5% over eight meanings, corresponding to four route features and two directions per feature. In 128 runs, the generator showed the opposite route with 10% probability per demonstration. The learner uses that same known noise rate in its likelihood. At each stage, it predicts choices on 16 balanced held-out forks per run.
+
+| Demonstrations seen | Held-out choice accuracy | Brier score |
+| ---: | ---: | ---: |
+| 0 | 50.0% | 0.250 |
+| 1 | 66.4% | 0.202 |
+| 2 | 71.9% | 0.175 |
+| 4 | 84.0% | 0.111 |
+| 8 | 93.7% | 0.040 |
+| 16 | 99.0% | 0.007 |
+
+Exact ties count as half a correct choice. Lower Brier scores indicate better probability predictions. In the printed example, the probability of the intended meaning, ?shorter route,? rose from 12.5% to 80% after four demonstrations. This gives us a way to track how evidence changes a belief and check whether that belief predicts choices on new maps. The hypothesis space and noise model are supplied by the experiment. The live Lonk policy uses its existing learning rules.
+
+Run the [Bayesian experiment](experiments/route_words/experiment_route_word_bayes.py) from the repository root.
+
+```powershell
+python -X utf8 experiments/route_words/experiment_route_word_bayes.py
+```
+
 ## Where the pieces came from
 
 - [Lonk Qwen TECIDL](https://github.com/probablyapigeon/qwen_lonk_TECIDL) supplies the small actor–critic network extracted from DynamicMF.
