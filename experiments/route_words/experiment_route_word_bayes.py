@@ -22,10 +22,11 @@ def sides_by_hypothesis(candidates):
 
 
 def update(belief, predicted, demonstrated):
-    weighted = {
-        hypothesis: probability * (1 - NOISE if predicted[hypothesis] == demonstrated else NOISE)
-        for hypothesis, probability in belief.items()
-    }
+    weighted = {}
+    for hypothesis, probability in belief.items():
+        side = predicted[hypothesis]
+        likelihood = 0.5 if side is None else (1 - NOISE if side == demonstrated else NOISE)
+        weighted[hypothesis] = probability * likelihood
     total = sum(weighted.values())
     return {hypothesis: weight / total for hypothesis, weight in weighted.items()}
 

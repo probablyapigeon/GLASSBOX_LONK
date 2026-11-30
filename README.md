@@ -112,6 +112,20 @@ Run the [Bayesian experiment](experiments/route_words/experiment_route_word_baye
 python -X utf8 experiments/route_words/experiment_route_word_bayes.py
 ```
 
+### Route-word beliefs in shadow mode
+
+The [shadow module](experiments/route_words/lonk_route_word_shadow.py) observes a DynamicMF-style world. An explicit cue such as `route-word dax` can link a nearby Lonk's subsequent move at a two-exit fork to a Bayesian belief update. If the listener moves first, the module logs its predicted exit probabilities and the actual exit. It suggests an exit in the log after at least three demonstrations when that exit has at least 80% predicted probability. Beliefs are session-local.
+
+In a controlled fixture, Jarvis took the left exit in 12 labeled demonstrations. When Plink later heard the cue and took the right exit, shadow mode suggested left in the log and Plink's move to the right completed. The check demonstrates that a learned prediction can disagree with the live move while leaving the move under the existing policy's control. Whether ordinary live play produces useful word associations remains open.
+
+Run the controlled check from the repository root.
+
+```powershell
+python -X utf8 experiments/route_words/test_route_word_shadow.py
+```
+
+The live `--route-word-shadow` flag belongs to the DynamicMF launcher. This checkout includes the observer and its controlled fixture.
+
 ## Where the pieces came from
 
 - [Lonk Qwen TECIDL](https://github.com/probablyapigeon/qwen_lonk_TECIDL) supplies the small actor–critic network extracted from DynamicMF.
