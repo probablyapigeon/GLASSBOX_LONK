@@ -1,5 +1,39 @@
 ﻿# Glassbox Lonk
 
+TL;DR ABSTRACT
+
+Key Findings
+• Causal Stopping & Wrong-Item Rejection (8/8 & 45/45): Decoupling LLM proposals (Qwen) from a lightweight policy network (Lonk) and deterministic world state (XC) eliminates post-pickup looping (8/8 stops vs. 0/8 for Qwen alone). Hiding the pickup signal restores looping, and adding a target-match signal solves wrong-item rejection across 45/45 trials.
+• Internal Preference State Alters Choices (54 Switches): Across 20,000 matched DynamicMF decision rolls with identical neural weights, world states, and random draws, swapping only diverging internal preference ("will") tables caused 54 final-action switches (0.27%)—proving hidden preference state causally shifts behavior.
+• Teacher-to-Learner Symbol Grounding (1,024/1,024 → 0/1,024 on Swap): A learner (Plink) resolved reference ambiguity across four competing route features from a teacher's (Jarvis) coined labels (1,024/1,024 on held-out forks vs. 555/1,024 shuffled). Swapping Plink’s two learned associations post-training flipped every single choice (0/1,024).
+• Calibrated Bayesian Steering (64/64 Target Arrivals): Noisy demonstrations reliably shift belief probabilities (reaching 99.0% accuracy and a 0.007 Brier score after 16 examples) and allow a learned cue to override default partner-following behavior to steer an agent to a hidden target (64/64 vs. 0/64 with the opposite word).
+
+Inspiration & Acknowledgements
+
+The experimental design of Glassbox Lonk—testing intentional communication, wrong-item rejection, and whether an agent truly understands a symbol versus repeating a habit—is directly inspired by research in animal-computer interaction showing that parrots can use digital speech boards to communicate needs, express emotional states, and reject wrong items with clear agency (The Open University / Parrot Kindergarten study).
+Special thanks to Dr. Jennifer Cunha, Ellie, and the entire Parrot Kindergarten flock for proving that non-human minds have a voice when given the right interface—and for inspiring how we build and test digital ones.
+“Sometimes I've believed as many as six impossible things before breakfast.” — Lewis Carroll (and yes I know he was making fun of people like me but hey hek turns out we need classical euclidian and non-euclidian to work together. What a dialectic substrate we cohabitate.)
+
+“May your heart be your guiding key.” — Kingdom Hearts
+
+Stay curious. Stay creative. Stay kind.
+
+I’ve been building Glassbox Lonk, a local-first agent architecture where I can inspect what an agent learned, swap that internal representation, and see which decisions flip—all without an LLM or external API calls. My Lonks run on their own small learning network, memory, and modeled affect. In my latest experiment, a scripted teacher (Jarvis) generates two made-up labels and demonstrates which route property each label refers to across four supplied features (path length, item value, or the presence of familiar/unfamiliar Lonks). To test whether a learner (Plink) can resolve a small-scale version of Quine’s (1960) reference ambiguity among those four features, Plink is evaluated on held-out forks where both sides and distractor features are balanced, receiving only the label: • 1,024 / 1,024 correct on held-out forks with original demonstrations • 555 / 1,024 (~54.2%) when labels were shuffled during training (for context, ~12% of fresh shuffled batches score ≥555/1,024 by chance) • 0 / 1,024 when I swapped Plink's two learned associations after training (every choice flipped) Following Wittgenstein’s (1953) view that meaning is grounded in behavioral coordination rather than static token matching, and Peirce’s (1903) triadic semiotics—where a sign’s reality is proven by its causal interpretant on a listener—that 0 / 1,024 post-training swap confirms the learned label-to-feature mapping causally guides Plink’s choice rather than acting as a passive byproduct. The Next Step (Where I need help): In that assay, I supplied the route features and the teaching procedure, and my swap test intervened on the internal mapping while holding the delivered label fixed. Next, I want to test whether two Lonks can spontaneously settle on a shared label during ordinary play when neither is assigned to teach—doing the complementary intervention by holding the mapping fixed and swapping the delivered message. As Kottur et al. (2017) and Lazaridou & Baroni (2020) highlight, agents in referential games frequently exploit shortcut biases or shared environmental priors (e.g., both agents simply favoring the shortest path and attaching arbitrary noise to it) rather than forming a genuine protocol. To isolate positive listening (Lowe et al., 2019)—proving the message actually carries information that changes the receiver's behavior—here is the control protocol I’m planning:
+
+Ordinary play: Let two Lonks send and hear arbitrary labels with no dictionary and no assigned teacher.
+
+Private-fact held-out forks: Freeze learning, hide a useful item down one fork so only the speaker sees it, and independently vary path length so default route preferences succeed only 50% of the time.
+
+3-way causal message replay: Keep the listener’s internal state and random draw fixed, and replay the exact same tick delivering: (a) the original word, (b) a neutral token, or (c) the word the pair used for the opposite target.
+
+Cross-pair translation & role reversal: Following Hu et al. (2020) and Graesser et al. (2019), test whether both Lonks can swap speaker/listener roles, and take two independently trained pairs with opposite mappings—showing they miscoordinate in cross-play, then restoring coordination by translating only the labels. What additional control or edge case would you test here? Specifically, is there any subtle way silent environmental alignment or timing/movement cues could still leak across that 3-way message replay? Everything is local, deterministic, and inspectable—you can replay a tick, swap one learned weight/table, and watch the behavior invert. • Code, results, and rerun command: GLASSBOX_LONK on GitHub (open source, free systems always)
+
+References
+
+• Graesser, L., Cho, K., & Kiela, D. (2019). Emergent Linguistic Phenomena in Multi-Agent Communication Games. EMNLP. (arXiv:1901.08706) • Hu, H., Lerer, A., Peysakhovich, A., & Foerster, J. (2020). "Other-Play" for Zero-Shot Coordination. ICML. (arXiv:2003.02979) • Kottur, S., Moura, J. M. F., Lee, S., & Batra, D. (2017). Natural Language Does Not Emerge "Naturally" in Multi-Agent Dialog. EMNLP, pp. 2962–2967. • Lazaridou, A., & Baroni, M. (2020). Emergent Multi-Agent Communication in the Deep Learning Era. (arXiv:2006.02419) • Lowe, R., Foerster, J., Boureau, Y.-L., Pineau, J., & Dauphin, Y. (2019). On the Pitfalls of Measuring Emergent Communication. AAMAS. (arXiv:1903.05168) • Peirce, C. S. (1903). Collected Papers of Charles Sanders Peirce, Vol. 2 ("Elements of Logic"). • Quine, W. V. O. (1960). Word and Object. MIT Press. • Wittgenstein, L. (1953). Philosophical Investigations. Blackwell.
+
+— a pigeon, probably
+
 A working prototype of an inspectable agent loop. Qwen proposes an action, a small trained Lonk network scores the moves, and an executable XC world applies the selected move. The Scope shows the proposal, policy scores, executed action, and outcome. The JSON trace also records the world state before and after the action.
 
 ![Matched replay: the trained policy stops with the pickup signal visible and takes the detour when the signal is hidden.](docs/pickup-replay.png)
