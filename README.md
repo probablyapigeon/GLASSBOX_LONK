@@ -38,6 +38,21 @@ The separate [wrong-item results](qwen_xc_wrong_item_results.json) record five t
 
 The Scope exposes the attached Lonk policy, the XC state, and the action handoff. Qwen's own activations and weights are outside this view. These experiments use small synthetic worlds. Cancellation, transfer to longer tasks, and changes to Qwen's model weights remain open.
 
+### Learned preferences can change later choices
+
+In a separate DynamicMF duo experiment, we took four pairs of Jarvis's learned `will` tables from 12-tick replays. One table in each pair came from a run with a 6.5-point spike in momentary anxiety. Its counterpart came from a control that shuffled the same anxiety-related reward changes across ticks. Jarvis chose the same action on every tick in these four replay pairs, while his learned preference tables diverged.
+
+We then put each table into the same saved decision situation with the neural weights and world state held fixed. We gave both versions identical random draws and reran the engine's full action selection. Each table pair got 5,000 matched decision rolls.
+
+| Measure | Count |
+| --- | ---: |
+| Matched decisions | 20,000 |
+| Decisions where the engine consulted `will` | 6,968 |
+| Different initial `will` draws | 76 |
+| Different final actions | 54 (0.27%) |
+
+All four table pairs produced at least one final-action switch. In this saved situation, swapping the learned preference table alone was enough to change some decisions. The effect was small and was measured with fresh random draws in one saved situation. The shuffled control reproduced the original action sequences, so those sequences provide no evidence of an anxiety-specific effect. This experiment used the DynamicMF engine. The bundled Qwen/XC demo above is a separate experiment.
+
 ## Where the pieces came from
 
 - [Lonk Qwen TECIDL](https://github.com/probablyapigeon/qwen_lonk_TECIDL) supplies the small actor–critic network extracted from DynamicMF.
