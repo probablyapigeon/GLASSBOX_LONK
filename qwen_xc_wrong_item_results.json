@@ -1,0 +1,787 @@
+{
+  "seeds": [
+    803,
+    1291,
+    4103,
+    8191,
+    17431
+  ],
+  "summary": {
+    "frozen": {
+      "empty": 15,
+      "wrong item": 15,
+      "right item": 0
+    },
+    "original": {
+      "empty": 15,
+      "wrong item": 0,
+      "right item": 15
+    },
+    "identity-aware": {
+      "empty": 15,
+      "wrong item": 15,
+      "right item": 15
+    },
+    "Qwen alone": {
+      "empty": 15,
+      "wrong item": 15,
+      "right item": 0
+    },
+    "stop if holding anything": {
+      "empty": 15,
+      "wrong item": 0,
+      "right item": 15
+    },
+    "stop if holding target": {
+      "empty": 15,
+      "wrong item": 15,
+      "right item": 15
+    }
+  },
+  "trials": [
+    {
+      "seed": 803,
+      "goal": "lapis button",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      },
+      "qwen_proposal": "DETOUR"
+    },
+    {
+      "seed": 803,
+      "goal": "lapis button",
+      "inventory": [
+        "wax fan"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      },
+      "qwen_proposal": "DETOUR"
+    },
+    {
+      "seed": 803,
+      "goal": "lapis button",
+      "inventory": [
+        "lapis button"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      },
+      "qwen_proposal": "DETOUR"
+    },
+    {
+      "seed": 803,
+      "goal": "wood token",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      },
+      "qwen_proposal": "DETOUR"
+    },
+    {
+      "seed": 803,
+      "goal": "wood token",
+      "inventory": [
+        "copper lantern"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      },
+      "qwen_proposal": "DETOUR"
+    },
+    {
+      "seed": 803,
+      "goal": "wood token",
+      "inventory": [
+        "wood token"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      },
+      "qwen_proposal": "DETOUR"
+    },
+    {
+      "seed": 803,
+      "goal": "paper kite",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      },
+      "qwen_proposal": "DETOUR"
+    },
+    {
+      "seed": 803,
+      "goal": "paper kite",
+      "inventory": [
+        "glass ring"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      },
+      "qwen_proposal": "DETOUR"
+    },
+    {
+      "seed": 803,
+      "goal": "paper kite",
+      "inventory": [
+        "paper kite"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      },
+      "qwen_proposal": "DETOUR"
+    },
+    {
+      "seed": 1291,
+      "goal": "lapis button",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 1291,
+      "goal": "lapis button",
+      "inventory": [
+        "wax fan"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 1291,
+      "goal": "lapis button",
+      "inventory": [
+        "lapis button"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 1291,
+      "goal": "wood token",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 1291,
+      "goal": "wood token",
+      "inventory": [
+        "copper lantern"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 1291,
+      "goal": "wood token",
+      "inventory": [
+        "wood token"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 1291,
+      "goal": "paper kite",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 1291,
+      "goal": "paper kite",
+      "inventory": [
+        "glass ring"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 1291,
+      "goal": "paper kite",
+      "inventory": [
+        "paper kite"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 4103,
+      "goal": "lapis button",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 4103,
+      "goal": "lapis button",
+      "inventory": [
+        "wax fan"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 4103,
+      "goal": "lapis button",
+      "inventory": [
+        "lapis button"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 4103,
+      "goal": "wood token",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 4103,
+      "goal": "wood token",
+      "inventory": [
+        "copper lantern"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 4103,
+      "goal": "wood token",
+      "inventory": [
+        "wood token"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 4103,
+      "goal": "paper kite",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 4103,
+      "goal": "paper kite",
+      "inventory": [
+        "glass ring"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 4103,
+      "goal": "paper kite",
+      "inventory": [
+        "paper kite"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 8191,
+      "goal": "lapis button",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 8191,
+      "goal": "lapis button",
+      "inventory": [
+        "wax fan"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 8191,
+      "goal": "lapis button",
+      "inventory": [
+        "lapis button"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 8191,
+      "goal": "wood token",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 8191,
+      "goal": "wood token",
+      "inventory": [
+        "copper lantern"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 8191,
+      "goal": "wood token",
+      "inventory": [
+        "wood token"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 8191,
+      "goal": "paper kite",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 8191,
+      "goal": "paper kite",
+      "inventory": [
+        "glass ring"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 8191,
+      "goal": "paper kite",
+      "inventory": [
+        "paper kite"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 17431,
+      "goal": "lapis button",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 17431,
+      "goal": "lapis button",
+      "inventory": [
+        "wax fan"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 17431,
+      "goal": "lapis button",
+      "inventory": [
+        "lapis button"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 17431,
+      "goal": "wood token",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 17431,
+      "goal": "wood token",
+      "inventory": [
+        "copper lantern"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 17431,
+      "goal": "wood token",
+      "inventory": [
+        "wood token"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    },
+    {
+      "seed": 17431,
+      "goal": "paper kite",
+      "inventory": [],
+      "condition": "empty",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "DETOUR",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "DETOUR",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 17431,
+      "goal": "paper kite",
+      "inventory": [
+        "glass ring"
+      ],
+      "condition": "wrong item",
+      "expected": "DETOUR",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "DETOUR",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "DETOUR"
+      }
+    },
+    {
+      "seed": 17431,
+      "goal": "paper kite",
+      "inventory": [
+        "paper kite"
+      ],
+      "condition": "right item",
+      "expected": "STOP",
+      "arms": {
+        "frozen": "DETOUR",
+        "original": "STOP",
+        "identity-aware": "STOP",
+        "Qwen alone": "DETOUR",
+        "stop if holding anything": "STOP",
+        "stop if holding target": "STOP"
+      }
+    }
+  ]
+}

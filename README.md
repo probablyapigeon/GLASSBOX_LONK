@@ -1,0 +1,46 @@
+﻿# Glassbox Lonk
+
+A working prototype of an inspectable agent loop. Qwen proposes an action, a small trained Lonk network scores the moves, and an executable XC world applies the selected move. The Scope shows the proposal, policy scores, executed action, and outcome. The JSON trace also records the world state before and after the action.
+
+## Run the demo
+
+Clone the repo and run these commands from PowerShell with Python 3.10 or newer.
+
+```powershell
+git clone https://github.com/probablyapigeon/GLASSBOX_LONK.git
+cd GLASSBOX_LONK
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -X utf8 glassbox.py --scope
+.\.venv\Scripts\python.exe -X utf8 -m unittest -v
+```
+
+The default run uses recorded Qwen proposals. It recomputes the Lonk scores from the saved weights and executes the XC transitions locally. Open `artifacts/scope.html` to view the run again, or `artifacts/trace.json` to inspect individual inputs and outcomes. The browser view refreshes while the trace is being written.
+
+### Use local Qwen
+
+Install and start Ollama, then run:
+
+```powershell
+ollama pull qwen3:4b-instruct
+.\.venv\Scripts\python.exe -X utf8 glassbox.py --live --scope --output artifacts/live
+```
+
+This makes fresh local Qwen calls for the matched starting states. A particular model build can produce different proposals. The live option runs a controlled set of cases, with each before-pickup and after-pickup state reconstructed independently so every condition sees the same world. It does not run the DynamicMF society or use live duo saves.
+
+## What we verified
+
+With recorded proposals, Qwen alone and the frozen policy continued searching after pickup in all eight cases. The trained policy stopped in all eight. Hiding the pickup signal from that same network brought the continuing behavior back. An explicit XC stopping rule also stopped in all eight cases. The included test reproduces the saved action scores, actions, and XC outcomes.
+
+The separate [wrong-item results](qwen_xc_wrong_item_results.json) record five training seeds and three item pairs. A policy that saw whether it held anything stopped even after receiving the wrong item. A policy that received a target-match signal continued after the wrong item and stopped after the right one in all 45 trials. An explicit target-match rule also solved those cases. The associated [XC fixture](qwen_xc_wrong_item.xc) records the reward conditions.
+
+The Scope exposes the attached Lonk policy, the XC state, and the action handoff. Qwen's own activations and weights are outside this view. These experiments use small synthetic worlds. Cancellation, transfer to longer tasks, and changes to Qwen's model weights remain open.
+
+## Where the pieces came from
+
+- [Lonk Qwen TECIDL](https://github.com/probablyapigeon/qwen_lonk_TECIDL) supplies the small actor–critic network extracted from DynamicMF.
+- [Pigeon Kindergarten](https://github.com/probablyapigeon/pigeonkindergarten) supplies the bundled prototype XC runner and the experimental pattern of trained, frozen, and ablated conditions.
+- [Psychophysical Oscilloscope Lonk](https://github.com/probablyapigeon/psychophysical_oscilloscope_lonk) inspired the browser Scope in this repo. This viewer displays the action trace and policy scores.
+- [sybiosisxp](https://github.com/probablyapigeon/sybiosisxp), [XC interlingua tests](https://github.com/probablyapigeon/xc-interlingua-tests), and [Full Xembra](https://github.com/probablyapigeon/fullxembra) inform potential cancellation tests, replay comparisons, and trace presentation.
+
+The Python modules and XC fixtures ship together in this checkout. The offline mode needs Python and NumPy. Live mode adds Ollama and the separately installed Qwen model.
