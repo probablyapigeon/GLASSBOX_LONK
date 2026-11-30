@@ -2,6 +2,8 @@
 
 A working prototype of an inspectable agent loop. Qwen proposes an action, a small trained Lonk network scores the moves, and an executable XC world applies the selected move. The Scope shows the proposal, policy scores, executed action, and outcome. The JSON trace also records the world state before and after the action.
 
+![Matched replay: the trained policy stops with the pickup signal visible and takes the detour when the signal is hidden.](docs/pickup-replay.png)
+
 ## Run the demo
 
 Clone the repo and run these commands from PowerShell with Python 3.10 or newer.
