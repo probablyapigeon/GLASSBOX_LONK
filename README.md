@@ -126,6 +126,27 @@ python -X utf8 experiments/route_words/test_route_word_shadow.py
 
 The live `--route-word-shadow` flag belongs to the DynamicMF launcher. This checkout includes the observer and its controlled fixture.
 
+### A route word can steer Plink away from Jarvis
+
+In this controlled DynamicMF replay, Jarvis stays at the same exit while the experiment independently varies the shorter route and the target destination. Both routes have visible markers of equal value. The target is private to the harness, which uses it to choose the correct or opposite learned cue. The experimental steering rule uses Plink's learned route-word probabilities when sufficiently confident. With silence or an unfamiliar word, it uses the saved partner-following decision. The assay scores arrival at the target room using the engine's movement function.
+
+| Delivered cue | Target reached | Target reached when away from Jarvis |
+| --- | ---: | ---: |
+| Correct learned word | 64 / 64 | 32 / 32 |
+| Opposite learned word | 0 / 64 | 0 / 32 |
+| Silence | 32 / 64 | 0 / 32 |
+| Unfamiliar word | 32 / 64 | 0 / 32 |
+
+The correct word also succeeded on all 32 trials where the target was down the longer route. This tests the listener's use of a learned cue under controlled conditions. The harness supplies demonstrations and selects the cue, so spontaneous signaling during ordinary play remains open.
+
+Run from the repository root with Python, NumPy, and a compatible DynamicMF checkout. The assay requires a local Jarvis/Plink duo save where Plink's partner-following rule targets Jarvis. The listed numbers were verified with the original experimental save. The save is loaded for each trial and changes are made in memory.
+
+```powershell
+python -X utf8 experiments/route_words/experiment_route_word_hidden_target.py --dynamicmf "C:/path/to/dynamicmf"
+```
+
+Pass `--save` to use a different duo save.
+
 ## Where the pieces came from
 
 - [Lonk Qwen TECIDL](https://github.com/probablyapigeon/qwen_lonk_TECIDL) supplies the small actor–critic network extracted from DynamicMF.
