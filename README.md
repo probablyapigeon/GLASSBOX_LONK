@@ -36,6 +36,60 @@ References
 
 • Graesser, L., Cho, K., & Kiela, D. (2019). Emergent Linguistic Phenomena in Multi-Agent Communication Games. EMNLP. (arXiv:1901.08706) • Hu, H., Lerer, A., Peysakhovich, A., & Foerster, J. (2020). "Other-Play" for Zero-Shot Coordination. ICML. (arXiv:2003.02979) • Kottur, S., Moura, J. M. F., Lee, S., & Batra, D. (2017). Natural Language Does Not Emerge "Naturally" in Multi-Agent Dialog. EMNLP, pp. 2962–2967. • Lazaridou, A., & Baroni, M. (2020). Emergent Multi-Agent Communication in the Deep Learning Era. (arXiv:2006.02419) • Lowe, R., Foerster, J., Boureau, Y.-L., Pineau, J., & Dauphin, Y. (2019). On the Pitfalls of Measuring Emergent Communication. AAMAS. (arXiv:1903.05168) • Peirce, C. S. (1903). Collected Papers of Charles Sanders Peirce, Vol. 2 ("Elements of Logic"). • Quine, W. V. O. (1960). Word and Object. MIT Press. • Wittgenstein, L. (1953). Philosophical Investigations. Blackwell.
 
+— a pigeon, probablyGlassbox Lonk: Is Any of This for Real?
+
+I've been having these thoughts lately, is any of this for real.... or not? I've been building Glassbox Lonk, a local-first agent architecture where I can inspect what an agent learned, swap that internal representation, and see which decisions flip, all without an LLM or external API calls. My Lonks run on their own small learning network, memory, and modeled affect.
+
+In my latest experiment, a scripted teacher (Jarvis) generates two made-up labels and demonstrates which route property each label refers to across four supplied features (path length, item value, or the presence of familiar/unfamiliar Lonks). To test whether a learner (Plink) can resolve a small-scale version of Quine's (1960) reference ambiguity among those four features, Plink is evaluated on held-out forks where both sides and distractor features are balanced, receiving only the label:
+
+1,024 / 1,024 correct on held-out forks with original demonstrations
+
+555 / 1,024 (~54.2%) when labels were shuffled during training (for context, ~12% of fresh shuffled batches score ≥555/1,024 by chance)
+
+0 / 1,024 when I swapped Plink's two learned associations after training (every choice flipped)
+
+Following Wittgenstein's (1953) view that meaning is grounded in behavioral coordination rather than static token matching, and Peirce's (1903) triadic semiotics, where a sign's reality is proven by its causal interpretant on a listener, that 0/1,024 post-training swap confirms the learned label-to-feature mapping causally guides Plink's choice rather than acting as a passive byproduct.
+
+This criterion is not unique to synthetic agents. When researchers credited a Goffin's cockatoo named Ellie with intentional communication through a tablet-based speech board, the evidence was behavioral: she persisted in requesting items that were withheld and rejected wrong substitutions, and her interaction patterns were statistically distinguished from simulated randomness (Cunha et al., 2024). The 0/1,024 post-training swap runs the same assay on a system where the sign-referent mapping is fully inspectable rather than inferred.
+
+The Next Step (Where I need help)
+
+In that assay, I supplied the route features and the teaching procedure, and my swap test intervened on the internal mapping while holding the delivered label fixed. Next, I want to test whether two Lonks can spontaneously settle on a shared label during ordinary play when neither is assigned to teach, doing the complementary intervention by holding the mapping fixed and swapping the delivered message.
+
+As Kottur et al. (2017) and Lazaridou & Baroni (2020) highlight, agents in referential games frequently exploit shortcut biases or shared environmental priors (e.g., both agents simply favoring the shortest path and attaching arbitrary noise to it) rather than forming a genuine protocol. To isolate positive listening (Lowe et al., 2019), proving the message actually carries information that changes the receiver's behavior, here is the control protocol I'm planning:
+
+Ordinary play: Let two Lonks send and hear arbitrary labels with no dictionary and no assigned teacher.
+
+Private-fact held-out forks: Freeze learning, hide a useful item down one fork so only the speaker sees it, and independently vary path length so default route preferences succeed only 50% of the time. This is displacement in miniature: the message must carry information about a state the listener cannot observe, the same capacity probed when a symbol-using parrot located displaced representations of preferred foods (Cunha et al., 2024).
+
+3-way causal message replay: Keep the listener's internal state and random draw fixed, and replay the exact same tick delivering: (a) the original word, (b) a neutral token, or (c) the word the pair used for the opposite target.
+
+Cross-pair translation & role reversal: Following Hu et al. (2020) and Graesser et al. (2019), test whether both Lonks can swap speaker/listener roles, and take two independently trained pairs with opposite mappings, showing they miscoordinate in cross-play, then restoring coordination by translating only the labels.
+
+What additional control or edge case would you test here? Specifically, is there any subtle way silent environmental alignment or timing/movement cues could still leak across that 3-way message replay? Everything is local, deterministic, and inspectable: you can replay a tick, swap one learned weight/table, and watch the behavior invert.
+
+Code, results, and rerun command: GLASSBOX_LONK on GitHub (open source of course, free systems always)
+
+References
+
+Cunha, J., Renguette, C., Stella, L., & Mancini, C. (2024). Communication Functions in Speech Board Use by a Goffin's Cockatoo: Implications for Research and Design. Proceedings of the 11th International Conference on Animal-Computer Interaction (ACI '24), Glasgow, UK. ACM. https://doi.org/10.1145/3702336.3702338
+
+Graesser, L., Cho, K., & Kiela, D. (2019). Emergent Linguistic Phenomena in Multi-Agent Communication Games. EMNLP. (arXiv:1901.08706)
+
+Hu, H., Lerer, A., Peysakhovich, A., & Foerster, J. (2020). "Other-Play" for Zero-Shot Coordination. ICML. (arXiv:2003.02979)
+
+Kottur, S., Moura, J. M. F., Lee, S., & Batra, D. (2017). Natural Language Does Not Emerge "Naturally" in Multi-Agent Dialog. EMNLP, pp. 2962–2967.
+
+Lazaridou, A., & Baroni, M. (2020). Emergent Multi-Agent Communication in the Deep Learning Era. (arXiv:2006.02419)
+
+Lowe, R., Foerster, J., Boureau, Y.-L., Pineau, J., & Dauphin, Y. (2019). On the Pitfalls of Measuring Emergent Communication. AAMAS. (arXiv:1903.05168)
+
+Peirce, C. S. (1903). Collected Papers of Charles Sanders Peirce, Vol. 2 ("Elements of Logic").
+
+Quine, W. V. O. (1960). Word and Object. MIT Press.
+
+Wittgenstein, L. (1953). Philosophical Investigations. Blackwell.
+
 — a pigeon, probably
 
 A working prototype of an inspectable agent loop. Qwen proposes an action, a small trained Lonk network scores the moves, and an executable XC world applies the selected move. The Scope shows the proposal, policy scores, executed action, and outcome. The JSON trace also records the world state before and after the action.
