@@ -73,6 +73,24 @@ Run from the repository root with Python 3.10 or newer. The experiment uses only
 python -X utf8 experiments/route_words/experiment_route_words.py
 ```
 
+### Teaching a coined route word to another learner
+
+In this standalone teaching assay, a scripted Jarvis teacher generates two fresh labels per run and demonstrates which exit each label refers to. Across 32 runs, the teacher uses four route features: path length, item value, and the presence of familiar or unfamiliar Lonks. The Plink learner receives the labeled demonstrations. At test time it sees a new fork and a label, with no teacher demonstration on that fork.
+
+| Condition | Correct route choices on held-out forks |
+| --- | ---: |
+| Labels paired with the teacher's demonstrations | 1,024 / 1,024 (100%) |
+| Labels shuffled across demonstrations | 555 / 1,024 (54.2%) |
+| Plink's learned associations swapped | 0 / 1,024 (0%) |
+
+Swapping the two associations flipped every choice. The experiment shows that a learner can acquire a teacher's label convention through demonstration and use it on new maps. The teacher's demonstration procedure and the set of route features are supplied by the experiment. It uses standalone teacher and learner roles. Spontaneous label invention and teaching during ordinary live play remain open.
+
+Run the [teaching experiment](experiments/route_words/experiment_route_word_teaching.py) from the repository root.
+
+```powershell
+python -X utf8 experiments/route_words/experiment_route_word_teaching.py
+```
+
 ## Where the pieces came from
 
 - [Lonk Qwen TECIDL](https://github.com/probablyapigeon/qwen_lonk_TECIDL) supplies the small actor–critic network extracted from DynamicMF.
