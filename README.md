@@ -53,6 +53,26 @@ We then put each table into the same saved decision situation with the neural we
 
 All four table pairs produced at least one final-action switch. In this saved situation, swapping the learned preference table alone was enough to change some decisions. The effect was small and was measured with fresh random draws in one saved situation. The shuffled control reproduced the original action sequences, so those sequences provide no evidence of an anxiety-specific effect. This experiment used the DynamicMF engine. The bundled Qwen/XC demo above is a separate experiment.
 
+### Route-word learning on new maps
+
+A standalone DynamicMF experiment tests whether a learner can use examples to connect a novel word to a route property, then act on that association at an unfamiliar fork. In each of 32 runs, the training examples pair `dax` and `wug` with the shorter and longer routes. Their assignments are randomized across runs. Path length, item value, and the presence of familiar and unfamiliar Lonks are available as candidate features. The demonstrations determine which feature and direction are associated with each word.
+
+On held-out forks, the room and item identifiers, path lengths, and unfamiliar Lonk identities differ from training. Both sides of the fork and the distractor features are balanced.
+
+| Condition | Correct route choices |
+| --- | ---: |
+| Words paired with the demonstrations | 1,024 / 1,024 (100%) |
+| Training words shuffled | 533 / 1,024 (52.1%) |
+| Learned associations swapped after training | 0 / 1,024 (0%) |
+
+Swapping only the two learned associations flipped all 1,024 choices. This shows that the learned associations guide route selection on these controlled maps. The experiment uses engineered route features and a standalone association learner. It runs separately from live Jarvis dialogue and the Qwen/XC demo.
+
+Run from the repository root with Python 3.10 or newer. The experiment uses only the standard library.
+
+```powershell
+python -X utf8 experiments/route_words/experiment_route_words.py
+```
+
 ## Where the pieces came from
 
 - [Lonk Qwen TECIDL](https://github.com/probablyapigeon/qwen_lonk_TECIDL) supplies the small actor–critic network extracted from DynamicMF.
