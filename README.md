@@ -3,9 +3,13 @@
 TL;DR ABSTRACT
 
 Key Findings
+
 • Causal Stopping & Wrong-Item Rejection (8/8 & 45/45): Decoupling LLM proposals (Qwen) from a lightweight policy network (Lonk) and deterministic world state (XC) eliminates post-pickup looping (8/8 stops vs. 0/8 for Qwen alone). Hiding the pickup signal restores looping, and adding a target-match signal solves wrong-item rejection across 45/45 trials.
+
 • Internal Preference State Alters Choices (54 Switches): Across 20,000 matched DynamicMF decision rolls with identical neural weights, world states, and random draws, swapping only diverging internal preference ("will") tables caused 54 final-action switches (0.27%)—proving hidden preference state causally shifts behavior.
+
 • Teacher-to-Learner Symbol Grounding (1,024/1,024 → 0/1,024 on Swap): A learner (Plink) resolved reference ambiguity across four competing route features from a teacher's (Jarvis) coined labels (1,024/1,024 on held-out forks vs. 555/1,024 shuffled). Swapping Plink’s two learned associations post-training flipped every single choice (0/1,024).
+
 • Calibrated Bayesian Steering (64/64 Target Arrivals): Noisy demonstrations reliably shift belief probabilities (reaching 99.0% accuracy and a 0.007 Brier score after 16 examples) and allow a learned cue to override default partner-following behavior to steer an agent to a hidden target (64/64 vs. 0/64 with the opposite word).
 
 Inspiration & Acknowledgements
