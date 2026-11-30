@@ -85,6 +85,10 @@ In this standalone teaching assay, a scripted Jarvis teacher generates two fresh
 
 Swapping the two associations flipped every choice. The experiment shows that a learner can acquire a teacher's label convention through demonstration and use it on new maps. The teacher's demonstration procedure and the set of route features are supplied by the experiment. It uses standalone teacher and learner roles. Spontaneous label invention and teaching during ordinary live play remain open.
 
+![Teaching results and the run-level shuffle distribution. The observed shuffled score of 555 is within the middle 95% range of 440 to 584.](docs/route-word-teaching-evidence.png)
+
+**Why 54.2% is compatible with chance.** Each shuffled run learns one mapping and uses it on 32 test choices, so the 1,024 choices should be evaluated in groups of 32. In 100,000 simulated batches of the balanced label shuffle, with 32 runs per batch, **12,036 batches (12.0%)** reached or exceeded 555/1,024. Correct and reversed mappings each appeared in about **7.5%** of shuffled runs. The paired demonstrations still scored 1,024/1,024, and swapping the learned associations flipped every choice.
+
 Run the [teaching experiment](experiments/route_words/experiment_route_word_teaching.py) from the repository root.
 
 ```powershell
