@@ -24,7 +24,7 @@ Stay curious. Stay creative. Stay kind.
 
 Glassbox Lonk: Is Any of This for Real?
 
-I've been having these thoughts lately, is any of this for real.... or not? I've been building Glassbox Lonk, a local-first agent architecture where I can inspect what an agent learned, swap that internal representation, and see which decisions flip, all without an LLM or external API calls. My Lonks run on their own small learning network, memory, and modeled affect.
+I've been having these weird thoughts lately, is any of this for real.... or not? I've been building Glassbox Lonk, a local-first agent architecture where I can inspect what an agent learned, swap that internal representation, and see which decisions flip, all without an LLM or external API calls. My Lonks run on their own small learning network, memory, and modeled affect.
 
 In my latest experiment, a scripted teacher (Jarvis) generates two made-up labels and demonstrates which route property each label refers to across four supplied features (path length, item value, or the presence of familiar/unfamiliar Lonks). To test whether a learner (Plink) can resolve a small-scale version of Quine's (1960) reference ambiguity among those four features, Plink is evaluated on held-out forks where both sides and distractor features are balanced, receiving only the label:
 
