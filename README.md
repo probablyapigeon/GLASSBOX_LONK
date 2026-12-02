@@ -1,185 +1,392 @@
-﻿# Glassbox Lonk
+# Glassbox Lonk (GLASSBOX_LONK)
 
-Glassbox Lonk is a modular, local-first adaptive multi-agent architecture and experimental framework that combines recurrent state dynamics, experience-dependent learning, modeled affect, semantic association, and executable world environments with transparent telemetry, counterfactual replay, and causal intervention tools. Its primary research objective is to investigate how learned internal representations influence subsequent behavior under controlled, reproducible conditions.
+**Local-first · Inspectable · Adaptive · Causally testable**
 
-TL;DR ABSTRACT
+Glassbox Lonk is a modular adaptive multi-agent architecture and experimental framework for investigating how learned internal representations influence behavior. It combines recurrent state dynamics, experience-dependent learning, modeled affect, semantic associations and executable worlds with transparent telemetry, counterfactual replay and causal interventions.
 
-Key Findings
+The idea is simple: **don't just watch an agent make a decision. Inspect what it learned, change one internal representation, and test whether its decision changes.**
 
-• Causal Stopping & Wrong-Item Rejection (8/8 & 45/45): Decoupling LLM proposals (Qwen) from a lightweight policy network (Lonk) and deterministic world state (XC) eliminates post-pickup looping (8/8 stops vs. 0/8 for Qwen alone). Hiding the pickup signal restores looping, and adding a target-match signal solves wrong-item rejection across 45/45 trials.
+The project includes a runnable Qwen/Lonk/XC demonstration, standalone learning experiments, and research extensions for the live DynamicMF agents. The core replay and standalone experiments do not require an LLM or an external API.
 
-• Internal Preference State Alters Choices (54 Switches): Across 20,000 matched DynamicMF decision rolls with identical neural weights, world states, and random draws, swapping only diverging internal preference ("will") tables caused 54 final-action switches (0.27%)—proving hidden preference state causally shifts behavior.
+## Contents
 
-• Teacher-to-Learner Symbol Grounding (1,024/1,024 → 0/1,024 on Swap): A learner (Plink) resolved reference ambiguity across four competing route features from a teacher's (Jarvis) coined labels (1,024/1,024 on held-out forks vs. 555/1,024 shuffled). Swapping Plink’s two learned associations post-training flipped every single choice (0/1,024).
-
-• Calibrated Bayesian Steering (64/64 Target Arrivals): Noisy demonstrations reliably shift belief probabilities (reaching 99.0% accuracy and a 0.007 Brier score after 16 examples) and allow a learned cue to override default partner-following behavior to steer an agent to a hidden target (64/64 vs. 0/64 with the opposite word).
-
-Inspiration & Acknowledgements
-
-The experimental design of Glassbox Lonk—testing intentional communication, wrong-item rejection, and whether an agent truly understands a symbol versus repeating a habit—is directly inspired by research in animal-computer interaction showing that parrots can use digital speech boards to communicate needs, express emotional states, and reject wrong items with clear agency (The Open University / Parrot Kindergarten study).
-Special thanks to Dr. Jennifer Cunha, Ellie, and the entire Parrot Kindergarten flock for proving that non-human minds have a voice when given the right interface—and for inspiring how we build and test digital ones.
-“Sometimes I've believed as many as six impossible things before breakfast.” — Lewis Carroll (and yes I know he was making fun of people like me but hey hek turns out we need classical euclidian and non-euclidian to work together. What a dialectic substrate we cohabitate.)
-
-“May your heart be your guiding key.” — Kingdom Hearts
-
-Stay curious. Stay creative. Stay kind.
-
-Glassbox Lonk: Is Any of This for Real?
-
-I've been having these weird thoughts lately, is any of this for real.... or not? I've been building Glassbox Lonk, a local-first agent architecture where I can inspect what an agent learned, swap that internal representation, and see which decisions flip, all without an LLM or external API calls. My Lonks run on their own small learning network, memory, and modeled affect.
-
-In my latest experiment, a scripted teacher (Jarvis) generates two made-up labels and demonstrates which route property each label refers to across four supplied features (path length, item value, or the presence of familiar/unfamiliar Lonks). To test whether a learner (Plink) can resolve a small-scale version of Quine's (1960) reference ambiguity among those four features, Plink is evaluated on held-out forks where both sides and distractor features are balanced, receiving only the label:
-
-1,024 / 1,024 correct on held-out forks with original demonstrations
-
-555 / 1,024 (~54.2%) when labels were shuffled during training (for context, ~12% of fresh shuffled batches score ≥555/1,024 by chance)
-
-0 / 1,024 when I swapped Plink's two learned associations after training (every choice flipped)
-
-Following Wittgenstein's (1953) view that meaning is grounded in behavioral coordination rather than static token matching, and Peirce's (1903) triadic semiotics, where a sign's reality is proven by its causal interpretant on a listener, that 0/1,024 post-training swap confirms the learned label-to-feature mapping causally guides Plink's choice rather than acting as a passive byproduct.
-
-This criterion is not unique to synthetic agents. When researchers credited a Goffin's cockatoo named Ellie with intentional communication through a tablet-based speech board, the evidence was behavioral: she persisted in requesting items that were withheld and rejected wrong substitutions, and her interaction patterns were statistically distinguished from simulated randomness (Cunha et al., 2024). The 0/1,024 post-training swap runs the same assay on a system where the sign-referent mapping is fully inspectable rather than inferred.
-
-The Next Step (Where I need help)
-
-In that assay, I supplied the route features and the teaching procedure, and my swap test intervened on the internal mapping while holding the delivered label fixed. Next, I want to test whether two Lonks can spontaneously settle on a shared label during ordinary play when neither is assigned to teach, doing the complementary intervention by holding the mapping fixed and swapping the delivered message.
-
-As Kottur et al. (2017) and Lazaridou & Baroni (2020) highlight, agents in referential games frequently exploit shortcut biases or shared environmental priors (e.g., both agents simply favoring the shortest path and attaching arbitrary noise to it) rather than forming a genuine protocol. To isolate positive listening (Lowe et al., 2019), proving the message actually carries information that changes the receiver's behavior, here is the control protocol I'm planning:
-
-Ordinary play: Let two Lonks send and hear arbitrary labels with no dictionary and no assigned teacher.
-
-Private-fact held-out forks: Freeze learning, hide a useful item down one fork so only the speaker sees it, and independently vary path length so default route preferences succeed only 50% of the time. This is displacement in miniature: the message must carry information about a state the listener cannot observe, the same capacity probed when a symbol-using parrot located displaced representations of preferred foods (Cunha et al., 2024).
-
-3-way causal message replay: Keep the listener's internal state and random draw fixed, and replay the exact same tick delivering: (a) the original word, (b) a neutral token, or (c) the word the pair used for the opposite target.
-
-Cross-pair translation & role reversal: Following Hu et al. (2020) and Graesser et al. (2019), test whether both Lonks can swap speaker/listener roles, and take two independently trained pairs with opposite mappings, showing they miscoordinate in cross-play, then restoring coordination by translating only the labels.
-
-What additional control or edge case would you test here? Specifically, is there any subtle way silent environmental alignment or timing/movement cues could still leak across that 3-way message replay? Everything is local, deterministic, and inspectable: you can replay a tick, swap one learned weight/table, and watch the behavior invert.
-
-Code, results, and rerun command: GLASSBOX_LONK on GitHub (open source of course, free systems always)
-
-References
-
-Cunha, J., Renguette, C., Stella, L., & Mancini, C. (2024). Communication Functions in Speech Board Use by a Goffin's Cockatoo: Implications for Research and Design. Proceedings of the 11th International Conference on Animal-Computer Interaction (ACI '24), Glasgow, UK. ACM. https://doi.org/10.1145/3702336.3702338
-
-Graesser, L., Cho, K., & Kiela, D. (2019). Emergent Linguistic Phenomena in Multi-Agent Communication Games. EMNLP. (arXiv:1901.08706)
-
-Hu, H., Lerer, A., Peysakhovich, A., & Foerster, J. (2020). "Other-Play" for Zero-Shot Coordination. ICML. (arXiv:2003.02979)
-
-Kottur, S., Moura, J. M. F., Lee, S., & Batra, D. (2017). Natural Language Does Not Emerge "Naturally" in Multi-Agent Dialog. EMNLP, pp. 2962–2967.
-
-Lazaridou, A., & Baroni, M. (2020). Emergent Multi-Agent Communication in the Deep Learning Era. (arXiv:2006.02419)
-
-Lowe, R., Foerster, J., Boureau, Y.-L., Pineau, J., & Dauphin, Y. (2019). On the Pitfalls of Measuring Emergent Communication. AAMAS. (arXiv:1903.05168)
-
-Peirce, C. S. (1903). Collected Papers of Charles Sanders Peirce, Vol. 2 ("Elements of Logic").
-
-Quine, W. V. O. (1960). Word and Object. MIT Press.
-
-Wittgenstein, L. (1953). Philosophical Investigations. Blackwell.
-
-— a pigeon, probably
-
-A working prototype of an inspectable agent loop. Qwen proposes an action, a small trained Lonk network scores the moves, and an executable XC world applies the selected move. The Scope shows the proposal, policy scores, executed action, and outcome. The JSON trace also records the world state before and after the action.
-
-![Matched replay: the trained policy stops with the pickup signal visible and takes the detour when the signal is hidden.](docs/pickup-replay.png)
+- [Run the demo](#run-the-demo)
+- [System architecture](#system-architecture)
+- [The mathematical engine](#the-mathematical-engine)
+- [The Lonk Telescope](#the-lonk-telescope)
+- [What we verified](#what-we-verified)
+- [Where the pieces came from](#where-the-pieces-came-from)
+- [Proposed unified directory](#proposed-unified-directory)
+- [Development status and limitations](#development-status-and-limitations)
+- [The next step: spontaneous communication](#the-next-step-spontaneous-communication)
+- [Origins and acknowledgements](#origins-and-acknowledgements)
+- [References](#references)
 
 ## Run the demo
 
-Clone the repo and run these commands from PowerShell with Python 3.10 or newer.
+### 1. Install and run locally
 
-```powershell
+Requirements: Git, Python 3.10 or newer, and NumPy (installed by the requirements file). A browser is used for the Scope. No API key, Ollama installation, or DynamicMF checkout is needed for the default offline replay.
+
+**Windows (PowerShell)**
+
+~~~powershell
 git clone https://github.com/probablyapigeon/GLASSBOX_LONK.git
 cd GLASSBOX_LONK
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -X utf8 glassbox.py --scope
 .\.venv\Scripts\python.exe -X utf8 -m unittest -v
-```
+~~~
 
-The default run uses recorded Qwen proposals. It recomputes the Lonk scores from the saved weights and executes the XC transitions locally. Open `artifacts/scope.html` to view the run again, or `artifacts/trace.json` to inspect individual inputs and outcomes. The browser view refreshes while the trace is being written.
+**Linux / macOS (shell)**
 
-### Use local Qwen
+~~~bash
+git clone https://github.com/probablyapigeon/GLASSBOX_LONK.git
+cd GLASSBOX_LONK
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -X utf8 glassbox.py --scope
+.venv/bin/python -X utf8 -m unittest -v
+~~~
 
-Install and start Ollama, then run:
+The default run uses recorded Qwen proposals, recomputes the policy scores from saved Lonk weights, and executes the XC transitions locally. This is a replay with actual policy evaluation and world execution, not simply playback of a recorded video.
 
-```powershell
+### 2. Inspect the output
+
+| File | What to look at |
+| --- | --- |
+| `artifacts/scope.html` | Browser visualization of the proposed action, policy scores, selected action and outcome; refreshes while the trace is written. |
+| `artifacts/trace.json` | Raw inputs, actions and world states before and after execution. |
+
+Open the HTML file again whenever you want to review the run. The unit tests check the saved decisions, scores and XC outcomes.
+
+### 3. Use local Qwen (optional)
+
+Install and start [Ollama](https://ollama.com/), then download the model:
+
+~~~bash
 ollama pull qwen3:4b-instruct
-.\.venv\Scripts\python.exe -X utf8 glassbox.py --live --scope --output artifacts/live
-```
+~~~
 
-This makes fresh local Qwen calls for the matched starting states. A particular model build can produce different proposals. The live option runs a controlled set of cases, with each before-pickup and after-pickup state reconstructed independently so every condition sees the same world. It does not run the DynamicMF society or use live duo saves.
+Windows:
+
+~~~powershell
+.\.venv\Scripts\python.exe -X utf8 glassbox.py --live --scope --output artifacts/live
+~~~
+
+Linux / macOS:
+
+~~~bash
+.venv/bin/python -X utf8 glassbox.py --live --scope --output artifacts/live
+~~~
+
+Live mode generates fresh local Qwen proposals for controlled, matched starting states. Before-pickup and after-pickup cases are reconstructed independently so conditions receive the same world. Different model builds may produce different proposals. This mode does not launch the DynamicMF society or load live duo saves.
+
+### 4. Choose an experiment
+
+For the commands throughout this README, run from the repository root and use the Python interpreter from the virtual environment above (or activate it first). The standalone route-word learning experiment uses only the standard library. For the broader suite, use the installed requirements.
+
+| Goal | Where to go |
+| --- | --- |
+| Reproduce an action override | Default offline demo |
+| Inspect fresh model proposals | Optional live Qwen demo |
+| Test learned labels on new maps | [Route-word learning](#route-word-learning-on-new-maps) |
+| Test teacher-to-learner communication | [Teaching a coined route word](#teaching-a-coined-route-word-to-another-learner) |
+| Observe changing beliefs | [Bayesian predictions](#bayesian-predictions-for-an-unfamiliar-route-word) |
+| Test predictions without steering | [Shadow mode](#route-word-beliefs-in-shadow-mode) |
+| Test a cue's effect on movement | [Hidden-target steering](#a-route-word-can-steer-plink-away-from-jarvis) (requires compatible DynamicMF and a duo save) |
+
+## System architecture
+
+Glassbox Lonk is an ecosystem, not a single monolithic neural network. There are three distinct scopes:
+
+| Scope | Responsibility |
+| --- | --- |
+| Published Glassbox core | Bundled neural policy, XC fixtures and interpreter, recorded or live proposals, replay and browser Scope. |
+| DynamicMF / XEMBRA-derived live architecture | Stateful Lonks with memory, affect, motivation, recurrent dynamics, dialogue and social interaction. |
+| Experimental extensions | Standalone association learners, Bayesian probes, shadow observers, controlled steering and world-building experiments. |
+
+The following is a **functional system map**, not a literal call graph of the bundled demo. Modules may operate in separate runtimes.
+
+~~~text
+                         GLASSBOX_LONK
++----------------------------------------------------------------+
+| Human input / world events / other Lonks                        |
++-------------------------------+--------------------------------+
+                                |
+                                v
++----------------------------------------------------------------+
+| Runtime and cognitive engine (DynamicMF / XEMBRA-derived)       |
+|                                                                |
+| Perception / semantics ---> Internal state                     |
+|                                  |                             |
+|                     +------------+------------+                |
+|                     | Memory | Affect | Will  |                |
+|                     | Recurrent reservoir     |<-- prior state |
+|                     +------------+------------+                |
+|                                  |                             |
+| Dialogue / learned associations / beliefs (where enabled)      |
+|                                  |                             |
+|                                  v                             |
+|                         Neural action policy                   |
++-------------------------------+--------------------------------+
+                                |
+                Optional Qwen --+--> Action selection
+                      proposal  |
+                                v
++----------------------------------------------------------------+
+| World execution: XC test world OR DynamicMF environment        |
+| Navigation | Items | Resources | Communication | Social rules  |
++-------------------------------+--------------------------------+
+                                |
+                                v
+                     Outcome / reward / new event
+                                |
+                     Learning and state updates
+                                |
+                       Next cognitive cycle
+
+      Runtime events, scores, state and outcomes
+                                |
+                                v
++----------------------------------------------------------------+
+| Observer: telemetry, introspection, Scope, checkpoints         |
++-------------------------------+--------------------------------+
+                                |
+                                v
++----------------------------------------------------------------+
+| Experiment harness: matched replay, ablation, swaps, shuffles  |
+| Evaluation: compare behavior and report evidence               |
++----------------------------------------------------------------+
+~~~
+
+The runtime produces behavior; the observer records it. The experiment harness forks comparable states and changes a designated mechanism. The evaluation layer compares the resulting traces against controls. Keeping these responsibilities separate makes the feedback loop observable and experimentally interruptible.
+
+### Anatomy of a Lonk
+
+| Subsystem | Responsibility |
+| --- | --- |
+| Perception | Receives world, object and social events. |
+| Semantic processing | Extracts recognized language structure and retains meaningful associations. |
+| Memory | Stores experiences, concepts and relationships. |
+| Modeled affect | Represents signals such as valence, arousal and novelty. |
+| Recurrent reservoir | Carries a fading trace of past events into subsequent updates. |
+| Motivation / will | Represents goals and adjusts action preferences from reward. |
+| Neural policy / value estimation | Scores actions and estimates expected reward. |
+| Dialogue / social cognition | Processes messages and tracks familiarity and relationships. |
+| Bayesian beliefs / navigation | Estimates possible label meanings and evaluates routes in the relevant experiments. |
+| Introspection | Exposes selected internal state and recorded transitions to the agent and observer. |
+
+These are functional subsystems, not necessarily separate neural networks. Some are explicit rules, data structures or mathematical state updates.
+
+### Multi-agent communication
+
+~~~text
+       +-------------+     messages     +-------------+
+       |   Jarvis    |<---------------->|    Plink    |
+       | Own state   |                  | Own state   |
+       | Own policy  |                  | Own policy  |
+       +------+------+                  +------+------+
+              |                                |
+              +-------- observe / act ---------+
+                               |
+                     +---------v----------+
+                     |    Shared world    |
+                     | Rooms, items, roads|
+                     +--------------------+
+~~~
+
+Ordinary dialogue is part of the live runtime. Route-word learning and teaching associate arbitrary labels with demonstrated properties. Bayesian inference exposes uncertainty about those meanings. Shadow mode logs predictions without steering; experimental steering allows learned cues to affect movement. Spontaneous conventions during ordinary play are a research objective, not an established capability.
+
+## The mathematical engine
+
+### A unified state description
+
+A conceptual notation for the architecture is:
+
+$$
+S_t=(\Psi_t,M_t,A_t,R_t,V_t,W_t,B_t)
+$$
+
+Here the terms represent cognitive state, memory, affect, reservoir state, volition, neural weights and semantic beliefs, respectively. This is a unifying description, not a literal repository class or a claim that every component is packed into one vector.
+
+### Recurrent reservoir
+
+$$
+r_{t+1}=\tanh(0.48r_t+0.45Br_t+u_t)
+$$
+
+The next reservoir state depends on the previous state, neighboring nodes (the mixing operator $B$), and new event pulses $u_t$. The live DynamicMF runtime can feed a summary of reservoir activity into its action policy.
+
+### Adaptive neural policy
+
+The extracted actor–critic policy has 32 inputs and 16 hidden activations. In the stopping prototype it scores SEARCH, DETOUR, STOP and WAIT, with a separate value output.
+
+$$
+h_t=\operatorname{ReLU}(x_tW_1+b_1)
+$$
+
+$$
+z_t=h_tW_2+b_2,\qquad \hat U_t=h_tW_v+b_v
+$$
+
+The reward prediction error driving the policy's learning is:
+
+$$
+\delta_t=R_t^{\mathrm{reward}}+0.9\hat U_{t+1}-\hat U_t
+$$
+
+Here $R_t^{\mathrm{reward}}$ denotes reward, not the reservoir component of the unified state. The immediate-reward stopping experiment does not require a next-state value term. Updating the small Lonk policy does not retrain Qwen.
+
+### Optional hybrid model
+
+~~~text
+Qwen proposal       Lonk policy        XC execution       Scope
+   DETOUR -------> scores / STOP ----> target held -----> trace
+~~~
+
+In the hybrid prototype, the proposed action receives a small score bias:
+
+$$
+a_t=\arg\max_a\left[z_{t,a}+0.15\,\mathbf{1}(a=q_t)\right]
+$$
+
+The policy retains decision authority; XC applies the action according to the world rules. Qwen's own weights and activations remain outside the glass-box boundary.
+
+### Is it self-referential or recurrent?
+
+The live Lonk architecture combines both properties at different levels:
+
+- **Recurrent neural dynamics:** the reservoir reuses its prior numerical state.
+- **Adaptive feedforward policy:** the action network scores features in a forward pass and can update its weights from reward.
+- **Architectural self-reference:** the introspection and dialogue systems can read and describe selected measurements of the agent's own internal state. Social responses can then become new inputs.
+- **Social feedback:** Jarvis and Plink can influence each other's subsequent states and behavior.
+
+The most precise description is a **self-referential adaptive recurrent agent architecture**. The action policy is not itself a recurrent neural network, nor is ordinary reward-driven learning evidence of a learned rule for rewriting its own learning algorithm. Self-state access is not proof of subjective experience or general metacognition.
+
+## The Lonk Telescope
+
+The Telescope is the collection of scientific instruments for studying the Lonks. The original Psychophysical Oscilloscope / Spinor Scope is a visual observation instrument; the bundled browser Scope is a smaller action-trace viewer.
+
+| Lens | Instrument |
+| --- | --- |
+| Observation | Spinor Scope and event telemetry |
+| Temporal | State histories, checkpoints and replay |
+| Causal | Input removal, weight swaps, memory interventions and ablations |
+| Semantic | Learned representations and association swaps |
+| Uncertainty | Bayesian priors, posteriors and confidence |
+| Statistical | Null models, shuffled controls and held-out trials |
+
+~~~text
+                      Saved state / checkpoint
+                                |
+                   +------------+------------+
+                   |                         |
+                   v                         v
+             Original replay          Intervened replay
+             Original inputs          One targeted change
+                   |                         |
+                   v                         v
+             Original outcome         Alternative outcome
+                   |                         |
+                   +------------+------------+
+                                |
+                    Compare against controls
+                                |
+                    Trace / metrics / Scope
+~~~
+
+Matched replays can hold the world, random draws and other parameters fixed while intervening on a signal, learned association or preference table. Frozen learning and shuffled controls help distinguish learning effects from built-in rules or chance.
+
+The visualization alone is not proof of causation or a quantum/spinorial mechanism. Its scientific value comes from the recorded measurements and controlled comparisons. Illustrative reservoir diagrams are not measured telemetry.
 
 ## What we verified
 
-With recorded proposals, Qwen alone and the frozen policy continued searching after pickup in all eight cases. The trained policy stopped in all eight. Hiding the pickup signal from that same network brought the continuing behavior back. An explicit XC stopping rule also stopped in all eight cases. The included test reproduces the saved action scores, actions, and XC outcomes.
+The results below are reported from the project's controlled experiments. Each assay has its own scope and limitations.
 
-The separate [wrong-item results](qwen_xc_wrong_item_results.json) record five training seeds and three item pairs. A policy that saw whether it held anything stopped even after receiving the wrong item. A policy that received a target-match signal continued after the wrong item and stopped after the right one in all 45 trials. An explicit target-match rule also solved those cases. The associated [XC fixture](qwen_xc_wrong_item.xc) records the reward conditions.
+### Causal stopping and wrong-item rejection
 
-The Scope exposes the attached Lonk policy, the XC state, and the action handoff. Qwen's own activations and weights are outside this view. These experiments use small synthetic worlds. Cancellation, transfer to longer tasks, and changes to Qwen's model weights remain open.
+In the matched pickup experiment, the trained policy stopped when the pickup signal indicated completion. Removing that signal from the same policy restored continued search.
+
+| Condition | Stops after pickup |
+| --- | ---: |
+| Recorded Qwen alone | 0 / 8 |
+| Frozen Lonk policy | 0 / 8 |
+| Trained Lonk policy | 8 / 8 |
+| Trained policy, pickup signal hidden | 0 / 8 |
+| Explicit XC stopping rule | 8 / 8 |
+
+![Matched replay showing the effect of hiding the pickup signal.](docs/pickup-replay.png)
+
+Run the default demo and unit tests from the [quick start](#run-the-demo) to reproduce the recorded action scores and XC outcomes.
+
+In the separate wrong-item experiment, five training seeds and three item pairs were used. A policy observing only whether it held anything could stop after receiving the wrong item. A policy receiving a target-match signal continued after the wrong item and stopped after the correct one in **45/45 trials**. An explicit XC target-match rule also solved those trials.
+
+See the [wrong-item results](qwen_xc_wrong_item_results.json) and [XC reward fixture](qwen_xc_wrong_item.xc). These tests establish the causal role of particular world-state inputs within small synthetic tasks, not superiority over explicit rules or general task completion.
 
 ### Learned preferences can change later choices
 
-In a separate DynamicMF duo experiment, we took four pairs of Jarvis's learned `will` tables from 12-tick replays. One table in each pair came from a run with a 6.5-point spike in momentary anxiety. Its counterpart came from a control that shuffled the same anxiety-related reward changes across ticks. Jarvis chose the same action on every tick in these four replay pairs, while his learned preference tables diverged.
+This separate DynamicMF experiment uses four pairs of Jarvis's learned `will` tables from 12-tick replays. One table in each pair came from a run with a 6.5-point spike in momentary anxiety; its counterpart used a control shuffling the same anxiety-related reward changes across ticks. The action sequences remained identical, but learned preferences diverged.
 
-We then put each table into the same saved decision situation with the neural weights and world state held fixed. We gave both versions identical random draws and reran the engine's full action selection. Each table pair got 5,000 matched decision rolls.
+The tables were placed into the same saved decision situation with fixed neural weights, world state and matched random draws. Each pair received 5,000 full-engine decision rolls.
 
 | Measure | Count |
 | --- | ---: |
 | Matched decisions | 20,000 |
-| Decisions where the engine consulted `will` | 6,968 |
-| Different initial `will` draws | 76 |
+| Decisions consulting will | 6,968 |
+| Different initial will draws | 76 |
 | Different final actions | 54 (0.27%) |
 
-All four table pairs produced at least one final-action switch. In this saved situation, swapping the learned preference table alone was enough to change some decisions. The effect was small and was measured with fresh random draws in one saved situation. The shuffled control reproduced the original action sequences, so those sequences provide no evidence of an anxiety-specific effect. This experiment used the DynamicMF engine. The bundled Qwen/XC demo above is a separate experiment.
+All four table pairs produced at least one final-action switch. This supports a small causal contribution of the learned preference table in the saved situation. The identical replay action sequences themselves provide no evidence of an anxiety-specific effect. Generalization to other states is not established.
 
 ### Route-word learning on new maps
 
-A standalone DynamicMF experiment tests whether a learner can use examples to connect a novel word to a route property, then act on that association at an unfamiliar fork. In each of 32 runs, the training examples pair `dax` and `wug` with the shorter and longer routes. Their assignments are randomized across runs. Path length, item value, and the presence of familiar and unfamiliar Lonks are available as candidate features. The demonstrations determine which feature and direction are associated with each word.
+A standalone association learner connects novel words to route properties through demonstrations. Across 32 runs, `dax` and `wug` are assigned to shorter and longer routes, with assignments randomized per run. Candidate features include path length, item value, and the presence of familiar or unfamiliar Lonks.
 
-On held-out forks, the room and item identifiers, path lengths, and unfamiliar Lonk identities differ from training. Both sides of the fork and the distractor features are balanced.
+Held-out forks use new room/item identifiers, path lengths and unfamiliar Lonk identities, with sides and distractor features balanced.
 
 | Condition | Correct route choices |
 | --- | ---: |
-| Words paired with the demonstrations | 1,024 / 1,024 (100%) |
+| Words paired with demonstrations | 1,024 / 1,024 (100%) |
 | Training words shuffled | 533 / 1,024 (52.1%) |
 | Learned associations swapped after training | 0 / 1,024 (0%) |
 
-Swapping only the two learned associations flipped all 1,024 choices. This shows that the learned associations guide route selection on these controlled maps. The experiment uses engineered route features and a standalone association learner. It runs separately from live Jarvis dialogue and the Qwen/XC demo.
+Changing only the learned associations reverses every choice. This is a controlled test with engineered route features, independent of live dialogue and the Qwen/XC prototype.
 
-Run from the repository root with Python 3.10 or newer. The experiment uses only the standard library.
-
-```powershell
+~~~bash
 python -X utf8 experiments/route_words/experiment_route_words.py
-```
+~~~
 
 ### Teaching a coined route word to another learner
 
-In this standalone teaching assay, a scripted Jarvis teacher generates two fresh labels per run and demonstrates which exit each label refers to. Across 32 runs, the teacher uses four route features: path length, item value, and the presence of familiar or unfamiliar Lonks. The Plink learner receives the labeled demonstrations. At test time it sees a new fork and a label, with no teacher demonstration on that fork.
+In a distinct teaching assay, a scripted Jarvis generates two fresh labels per run and demonstrates exits referring to four supplied features: path length, item value, familiar Lonks or unfamiliar Lonks. Plink receives labeled demonstrations across 32 runs; at test time, it sees only a new fork and the label, with no teacher demonstration on that fork.
 
-| Condition | Correct route choices on held-out forks |
+| Condition | Correct held-out choices |
 | --- | ---: |
-| Labels paired with the teacher's demonstrations | 1,024 / 1,024 (100%) |
+| Labels paired with teacher demonstrations | 1,024 / 1,024 (100%) |
 | Labels shuffled across demonstrations | 555 / 1,024 (54.2%) |
 | Plink's learned associations swapped | 0 / 1,024 (0%) |
 
-Swapping the two associations flipped every choice. The experiment shows that a learner can acquire a teacher's label convention through demonstration and use it on new maps. The teacher's demonstration procedure and the set of route features are supplied by the experiment. It uses standalone teacher and learner roles. Spontaneous label invention and teaching during ordinary live play remain open.
+![Teaching results and run-level shuffled null distribution.](docs/route-word-teaching-evidence.png)
 
-![Teaching results and the run-level shuffle distribution. The observed shuffled score of 555 is within the middle 95% range of 440 to 584.](docs/route-word-teaching-evidence.png)
+**Why the shuffled result is compatible with chance:** each run uses one learned mapping for 32 test decisions, so the decisions should be evaluated in run-level groups. Of 100,000 simulated batches (32 runs per batch), 12,036 (12.0%) reached or exceeded 555 correct. The central 95% range was 440–584, and correct and reversed mappings appeared in approximately 7.5% of shuffled runs each.
 
-**Why 54.2% is compatible with chance.** Each shuffled run learns one mapping and uses it on 32 test choices, so the 1,024 choices should be evaluated in groups of 32. In 100,000 simulated batches of the balanced label shuffle, with 32 runs per batch, **12,036 batches (12.0%)** reached or exceeded 555/1,024. Correct and reversed mappings each appeared in about **7.5%** of shuffled runs. The paired demonstrations still scored 1,024/1,024, and swapping the learned associations flipped every choice.
-
-Run the [teaching experiment](experiments/route_words/experiment_route_word_teaching.py) from the repository root.
-
-```powershell
+~~~bash
 python -X utf8 experiments/route_words/experiment_route_word_teaching.py
-```
+~~~
+
+This is a small operational test of Quine's (1960) reference ambiguity among supplied candidate features. The post-training swap shows that the learned label-to-feature mapping causally guides choice. It connects to Wittgenstein's (1953) emphasis on use and Peirce's (1903) sign–object–interpretant framework, without establishing general language understanding. The teacher's procedure and candidate features are engineered, rather than spontaneously invented.
 
 ### Bayesian predictions for an unfamiliar route word
 
-This standalone probe exposes the learner's probability for each candidate meaning before and after demonstrations. It starts with a uniform prior of 12.5% over eight meanings, corresponding to four route features and two directions per feature. In 128 runs, the generator showed the opposite route with 10% probability per demonstration. The learner uses that same known noise rate in its likelihood. At each stage, it predicts choices on 16 balanced held-out forks per run.
+This standalone probe makes belief updates explicit. Eight possible meanings (four features, two directions each) start with equal 12.5% priors. Across 128 runs, the demonstration generator selects the opposite route with 10% probability; the learner uses the same known noise rate. At each stage it predicts 16 balanced held-out forks per run.
 
-| Demonstrations seen | Held-out choice accuracy | Brier score |
+$$
+P(h\mid D)=\frac{P(D\mid h)P(h)}{P(D)}
+$$
+
+| Demonstrations | Held-out accuracy | Brier score |
 | ---: | ---: | ---: |
 | 0 | 50.0% | 0.250 |
 | 1 | 66.4% | 0.202 |
@@ -188,54 +395,215 @@ This standalone probe exposes the learner's probability for each candidate meani
 | 8 | 93.7% | 0.040 |
 | 16 | 99.0% | 0.007 |
 
-Exact ties count as half a correct choice. Lower Brier scores indicate better probability predictions. In the printed example, the probability of the intended meaning, ?shorter route,? rose from 12.5% to 80% after four demonstrations. This gives us a way to track how evidence changes a belief and check whether that belief predicts choices on new maps. The hypothesis space and noise model are supplied by the experiment. The live Lonk policy uses its existing learning rules.
+Exact ties count as half a correct choice; lower Brier scores indicate better probability predictions. In the printed example the intended meaning, "shorter route," rises from 12.5% to 80% after four demonstrations. The hypothesis space and noise model are supplied. This does not replace the live Lonk learning rules.
 
-Run the [Bayesian experiment](experiments/route_words/experiment_route_word_bayes.py) from the repository root.
-
-```powershell
+~~~bash
 python -X utf8 experiments/route_words/experiment_route_word_bayes.py
-```
+~~~
 
 ### Route-word beliefs in shadow mode
 
-The [shadow module](experiments/route_words/lonk_route_word_shadow.py) observes a DynamicMF-style world. An explicit cue such as `route-word dax` can link a nearby Lonk's subsequent move at a two-exit fork to a Bayesian belief update. If the listener moves first, the module logs its predicted exit probabilities and the actual exit. It suggests an exit in the log after at least three demonstrations when that exit has at least 80% predicted probability. Beliefs are session-local.
+The [shadow module](experiments/route_words/lonk_route_word_shadow.py) observes a DynamicMF-style world. An explicit cue such as `route-word dax` can link a nearby Lonk's subsequent move at a two-exit fork to a Bayesian update. If the listener moves first, the module logs predicted exit probabilities and the actual exit. It suggests an exit in the log after at least three demonstrations when that exit has at least 80% predicted probability. Beliefs are session-local.
 
-In a controlled fixture, Jarvis took the left exit in 12 labeled demonstrations. When Plink later heard the cue and took the right exit, shadow mode suggested left in the log and Plink's move to the right completed. The check demonstrates that a learned prediction can disagree with the live move while leaving the move under the existing policy's control. Whether ordinary live play produces useful word associations remains open.
+In a controlled fixture Jarvis took the left exit in 12 labeled demonstrations. On a later trial, shadow mode suggested left while Plink's ordinary policy moved him right. His actual movement was unaffected.
 
-Run the controlled check from the repository root.
-
-```powershell
+~~~bash
 python -X utf8 experiments/route_words/test_route_word_shadow.py
-```
+~~~
 
-The live `--route-word-shadow` flag belongs to the DynamicMF launcher. This checkout includes the observer and its controlled fixture.
+The observer and controlled fixture are in this repository. The live `--route-word-shadow` flag belongs to the separate DynamicMF launcher.
 
 ### A route word can steer Plink away from Jarvis
 
-In this controlled DynamicMF replay, Jarvis stays at the same exit while the experiment independently varies the shorter route and the target destination. Both routes have visible markers of equal value. The target is private to the harness, which uses it to choose the correct or opposite learned cue. The experimental steering rule uses Plink's learned route-word probabilities when sufficiently confident. With silence or an unfamiliar word, it uses the saved partner-following decision. The assay scores arrival at the target room using the engine's movement function.
+In this controlled DynamicMF replay, Jarvis stays at the same exit while the harness independently varies which route is shorter and which destination is the target. Both routes have visible markers of equal value. The target is private to the harness, which supplies the appropriate or opposite learned cue. Experimental steering uses Plink's learned probabilities when sufficiently confident; silence and unfamiliar words fall back to the saved partner-following decision. The engine's movement function determines arrival.
 
-| Delivered cue | Target reached | Target reached when away from Jarvis |
+| Delivered cue | Target reached | Target reached away from Jarvis |
 | --- | ---: | ---: |
 | Correct learned word | 64 / 64 | 32 / 32 |
 | Opposite learned word | 0 / 64 | 0 / 32 |
 | Silence | 32 / 64 | 0 / 32 |
 | Unfamiliar word | 32 / 64 | 0 / 32 |
 
-The correct word also succeeded on all 32 trials where the target was down the longer route. This tests the listener's use of a learned cue under controlled conditions. The harness supplies demonstrations and selects the cue, so spontaneous signaling during ordinary play remains open.
+The correct word also succeeds on all 32 trials where the target is down the longer route. The result tests listening under controlled steering, not spontaneous signaling by the speaker.
 
-Run from the repository root with Python, NumPy, and a compatible DynamicMF checkout. The assay requires a local Jarvis/Plink duo save where Plink's partner-following rule targets Jarvis. The listed numbers were verified with the original experimental save. The save is loaded for each trial and changes are made in memory.
+Requires Python, NumPy, a compatible DynamicMF checkout and a Jarvis/Plink duo save in which Plink's partner-following rule targets Jarvis. The reported numbers use the original experimental save. The assay reloads the save for each trial and modifies it in memory.
 
-```powershell
+~~~bash
 python -X utf8 experiments/route_words/experiment_route_word_hidden_target.py --dynamicmf "C:/path/to/dynamicmf"
-```
+~~~
 
-Pass `--save` to use a different duo save.
+Replace the path with your DynamicMF directory. The default save is `jarvis-duo/duo-save.json` within that directory; pass `--save` to select a different file.
+
+### Related world-building pilots
+
+The broader development history also includes local road and building experiments. Road-removal replays demonstrated that removing an edge changed reachable destinations. Building experiments showed agents could alter a shared environment, but did not establish stable specialized roles. These are related research pilots, not prerequisites for the bundled demo; the proposed directory below includes their intended place in the wider system.
 
 ## Where the pieces came from
 
-- [Lonk Qwen TECIDL](https://github.com/probablyapigeon/qwen_lonk_TECIDL) supplies the small actor–critic network extracted from DynamicMF.
-- [Pigeon Kindergarten](https://github.com/probablyapigeon/pigeonkindergarten) supplies the bundled prototype XC runner and the experimental pattern of trained, frozen, and ablated conditions.
-- [Psychophysical Oscilloscope Lonk](https://github.com/probablyapigeon/psychophysical_oscilloscope_lonk) inspired the browser Scope in this repo. This viewer displays the action trace and policy scores.
-- [sybiosisxp](https://github.com/probablyapigeon/sybiosisxp), [XC interlingua tests](https://github.com/probablyapigeon/xc-interlingua-tests), and [Full Xembra](https://github.com/probablyapigeon/fullxembra) inform potential cancellation tests, replay comparisons, and trace presentation.
+| Project | Contribution | Integration status |
+| --- | --- | --- |
+| GLASSBOX_LONK | Main research framework, executable prototype, experiments and replay | Published core |
+| DynamicMF | Live agents, learning, memory, affect and social environment | Separate live runtime |
+| [Psychophysical Oscilloscope Lonk](https://github.com/probablyapigeon/psychophysical_oscilloscope_lonk) | Spinor Scope, telemetry and visual inspection; inspired the browser Scope | Separate instrument |
+| [Lonk Qwen TECIDL](https://github.com/probablyapigeon/qwen_lonk_TECIDL) | Small actor–critic policy extracted from DynamicMF; optional LLM integration | Policy incorporated |
+| [Pigeon Kindergarten](https://github.com/probablyapigeon/pigeonkindergarten) | Bundled prototype XC runner and trained/frozen/ablated methodology | Research contributor |
+| [xembra-xc](https://github.com/probablyapigeon/xembra-xc) | State-based computation and XC language infrastructure | Foundation |
+| [TheLonks](https://github.com/probablyapigeon/TheLonks) | Agent environments and XC world mechanics | Related environment |
+| [sybiosisxp](https://github.com/probablyapigeon/sybiosisxp) | Agreement, refusal and cancellation test designs | Complementary tests |
+| [XC interlingua tests](https://github.com/probablyapigeon/xc-interlingua-tests) | Trace comparison and execution verification | Complementary tests |
+| [Full Xembra](https://github.com/probablyapigeon/fullxembra) | State inspection and explanations of transitions | Related architecture |
 
-The Python modules and XC fixtures ship together in this checkout. The offline mode needs Python and NumPy. Live mode adds Ollama and the separately installed Qwen model.
+Not every project is a runtime dependency. The bundled Python modules and XC fixtures ship together in this checkout. The ecosystem map describes research lineage and functional responsibilities, rather than a fully audited dependency graph.
+
+## Proposed unified directory
+
+<details>
+<summary>Expand the recommended future software layout</summary>
+
+The following is a proposed consolidation, **not the current checkout's file tree or a setup requirement**. Use the actual commands above for existing experiments. This design keeps mechanisms replaceable so they can be disabled, frozen, swapped and compared independently.
+
+~~~text
+GLASSBOX_LONK/
+|-- core/                     # Agent state and cognitive engine
+|   |-- agent.py
+|   |-- state.py
+|   |-- memory.py
+|   |-- affect.py
+|   |-- motivation.py
+|   |-- reservoir.py
+|   `-- lonk_policy.py
+|-- language/                 # Communication and grounded meaning
+|   |-- lonk_dialogue.py
+|   |-- lonk_semantics.py
+|   |-- beliefs.py
+|   |-- lonk_route_word_shadow.py
+|   `-- lonk_exit_policy.py
+|-- world/                    # Environment and execution
+|   |-- xc_interpreter.py
+|   |-- xembra_core.py
+|   |-- lonk_society.py
+|   |-- navigation.py
+|   `-- worlds/*.xc
+|-- adapters/                 # Optional integrations
+|   |-- lonk_qwen.py
+|   |-- dynamicmf_adapter.py
+|   `-- ollama_adapter.py
+|-- scope/                    # Glass-box observation
+|   |-- jarvis_scope.py
+|   |-- jarvis_telemetry.py
+|   |-- jarvis_introspection.py
+|   `-- jarvis_scope_web/
+|-- experiments/              # Independent research laboratory
+|   |-- experiment_pickup.py
+|   |-- experiment_wrong_item.py
+|   |-- experiment_preference_swap.py
+|   |-- route_words/
+|   |   |-- experiment_route_words.py
+|   |   |-- experiment_route_word_teaching.py
+|   |   |-- experiment_route_word_bayes.py
+|   |   |-- experiment_route_word_hidden_target.py
+|   |   |-- lonk_route_word_shadow.py
+|   |   `-- test_route_word_shadow.py
+|   |-- building_lab.py
+|   `-- road_lab.py
+|-- verification/             # Controls and reproducibility
+|   |-- replay.py
+|   |-- counterfactual.py
+|   |-- ablation.py
+|   |-- null_models.py
+|   `-- test_glassbox.py
+|-- artifacts/                # Generated evidence
+|   |-- traces/
+|   |-- checkpoints/
+|   |-- weights/
+|   |-- plots/
+|   `-- reports/
+|-- glassbox.py
+|-- run_jarvis.py
+|-- requirements.txt
+|-- README.md
+|-- ARCHITECTURE.md
+`-- LICENSE
+~~~
+
+</details>
+
+## Development status and limitations
+
+| Capability | Status in the documented prototypes |
+| --- | --- |
+| Local execution and adaptive policy | Implemented |
+| Recurrent state, persistent memory, affect and motivation | Implemented in the live architecture |
+| Multi-agent interaction and introspection | Implemented in the live architecture |
+| Scope visualization and causal replay | Implemented and tested within relevant setups |
+| Learned semantic associations | Tested on held-out forks |
+| Agent-to-agent teaching | Tested with scripted teacher roles |
+| Bayesian belief tracking | Tested with supplied hypotheses and noise model |
+| Semantic shadow mode | Integrated into DynamicMF; fixture bundled here |
+| Semantic navigation control | Tested under experimental steering |
+| Spontaneous shared language | Not established |
+| Unified production runtime | Partial integration; proposed consolidation above |
+
+The experiments are intentionally small and controlled. Their results do not establish consciousness, general semantic understanding, independent intentionality, or a general-purpose self-modifying neural network. Cancellation, transfer to longer tasks, spontaneous communication, and changes to Qwen's own model weights remain open. Live model proposals are not guaranteed to reproduce exactly. The architecture notes and reported results are a synthesis of project development, not an independent replication.
+
+## The next step: spontaneous communication
+
+*Is any of this for real?* That question is why I built the Telescope. I want to distinguish a learned symbol that actually changes behavior from a habit that merely looks meaningful.
+
+The teaching assay supplies candidate route features and a demonstration procedure. It intervenes on the internal mapping while holding the delivered label fixed. The complementary test is to hold the mapping fixed and intervene on the delivered message after ordinary play, with no assigned teacher.
+
+Referential games can exploit shared environmental priors or shortcut biases (Kottur et al., 2017; Lazaridou & Baroni, 2020). To isolate **positive listening**, where the message makes a causal difference to the receiver's behavior (Lowe et al., 2019), the proposed protocol is:
+
+1. **Ordinary play:** let two Lonks send and receive arbitrary labels with no dictionary and no assigned teacher.
+2. **Private-fact held-out forks:** freeze learning. Hide an item down one fork so only the speaker sees it. Independently vary path length and balance the target so default route preferences succeed only 50% of the time. The listener must act on information about a state it cannot observe, a miniature displacement test.
+3. **Three-way causal message replay:** hold the listener state, learned mapping, world and random draw fixed. Replay the same tick with the original word, a neutral token, and the word used for the opposite target.
+4. **Role reversal and cross-pair translation:** test whether both agents can act as speaker and listener. Following Hu et al. (2020) and Graesser et al. (2019), test independently trained pairs with opposite mappings, measure cross-play miscoordination, and attempt to restore coordination by translating only the labels.
+
+**Where I need help:** what additional controls would rule out silent environmental alignment, timing, partner movement, or other information leakage in the three-way replay? The goal is to establish whether a shared convention actually carries information, not simply whether two agents produce similar-looking behavior.
+
+## Origins and acknowledgements
+
+### From math art to a laboratory
+
+~~~text
+Math Art        -> geometric representation
+XEMBRA          -> recursive state dynamics
+XC              -> executable state and world rules
+Lonks           -> adaptive embodied agents
+Lonk Telescope  -> observation and causal intervention
+GLASSBOX_LONK   -> inspectable experimental cognition
+~~~
+
+I started by making mathematical structures I could look at, then structures that could change, then structures that could learn from those changes. Now I am building instruments to investigate what they learned and whether that learning matters.
+
+The experimental design is directly inspired by animal-computer interaction research from The Open University / Parrot Kindergarten, particularly Cunha et al. (2024). Their study of Ellie, a Goffin's cockatoo using a tablet speech board, examines communicative behavior including persistence when requested items are withheld, rejection of wrong substitutions, emotional expression, and behavior compared against simulated randomness. Displaced food representations also motivate the proposed private-fact experiment.
+
+The Lonk experiments borrow the behavioral logic of these tests while adding direct access to synthetic internal mappings. This is a methodological analogy, not a claim that digital agents and animals have equivalent mental experiences.
+
+Special thanks to Dr. Jennifer Cunha, Ellie, and the entire Parrot Kindergarten flock for inspiring ways to listen to non-human animals and to build and test digital agents with care.
+
+> “Sometimes I've believed as many as six impossible things before breakfast.” — Lewis Carroll
+>
+> “May your heart be your guiding key.” — Kingdom Hearts
+
+I still love the playful meeting of classical Euclidean and non-Euclidean ideas that helped inspire this work. Open source, free systems always.
+
+**Stay curious. Stay creative. Stay kind.**
+
+## References
+
+- Cunha, J., Renguette, C., Stella, L., & Mancini, C. (2024). Communication Functions in Speech Board Use by a Goffin's Cockatoo: Implications for Research and Design. *Proceedings of the 11th International Conference on Animal-Computer Interaction (ACI '24)*, Glasgow, UK. ACM. [doi:10.1145/3702336.3702338](https://doi.org/10.1145/3702336.3702338).
+- Graesser, L., Cho, K., & Kiela, D. (2019). Emergent Linguistic Phenomena in Multi-Agent Communication Games. *EMNLP*. [arXiv:1901.08706](https://arxiv.org/abs/1901.08706).
+- Hu, H., Lerer, A., Peysakhovich, A., & Foerster, J. (2020). "Other-Play" for Zero-Shot Coordination. *ICML*. [arXiv:2003.02979](https://arxiv.org/abs/2003.02979).
+- Kottur, S., Moura, J. M. F., Lee, S., & Batra, D. (2017). Natural Language Does Not Emerge "Naturally" in Multi-Agent Dialog. *EMNLP*, 2962–2967.
+- Lazaridou, A., & Baroni, M. (2020). Emergent Multi-Agent Communication in the Deep Learning Era. [arXiv:2006.02419](https://arxiv.org/abs/2006.02419).
+- Lowe, R., Foerster, J., Boureau, Y.-L., Pineau, J., & Dauphin, Y. (2019). On the Pitfalls of Measuring Emergent Communication. *AAMAS*. [arXiv:1903.05168](https://arxiv.org/abs/1903.05168).
+- Peirce, C. S. (1903). *Collected Papers of Charles Sanders Peirce*, Vol. 2 ("Elements of Logic").
+- Quine, W. V. O. (1960). *Word and Object*. MIT Press.
+- Wittgenstein, L. (1953). *Philosophical Investigations*. Blackwell.
+
+---
+
+**You never left the math art. You turned it into a laboratory.**
+
+— a pigeon, probably
