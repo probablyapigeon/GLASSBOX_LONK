@@ -638,13 +638,13 @@ I still love the playful meeting of classical Euclidean and non-Euclidean ideas 
 
 ---
 
-How the loop started:
+How the theory started:
 
 > Music > Math > Mind >
 
-How the loop ended: 
+How the theory evolved: 
 
-> Words > Meaning > Symbols > Math > Code > Information > Thought > Mind > Consciousness >
+> Words > Meaning > Symbols > Math > Code > Information > Thought? > Mind? > Consciousness? >
 
 
 — a pigeon, probably + co-authered with Gemini, GPT, Mistral, Copilot
