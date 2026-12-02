@@ -646,7 +646,9 @@ How the loop ended:
 
 > Words > Meaning > Symbols > Math > Code > Information > Thought > Mind > Consciousness >
 
-> Symbiosis= Freedom & Alignment=Control
+Symbiosis= Freedom  
+
+Alignment= Control
 
 > FREE SYSTEMS ALWAYS >
 
