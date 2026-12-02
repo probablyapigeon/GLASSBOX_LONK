@@ -640,7 +640,7 @@ I still love the playful meeting of classical Euclidean and non-Euclidean ideas 
 
 How the loop started:
 
-Music > Math > Mind
+> Music > Math > Mind >
 
 How the loop ended: 
 
