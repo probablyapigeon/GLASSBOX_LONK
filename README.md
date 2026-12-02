@@ -638,6 +638,12 @@ I still love the playful meeting of classical Euclidean and non-Euclidean ideas 
 
 ---
 
+How the loop started:
+
 Music > Math > Mind
+
+How the loop ended: 
+
+> Words > Meaning > Symbols > Math > Code > Information > Thought > Mind > Consciousness > 
 
 — a pigeon, probably
