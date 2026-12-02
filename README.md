@@ -8,6 +8,8 @@ The idea is simple: **don't just watch an agent make a decision. Inspect what it
 
 The project includes a runnable Qwen/Lonk/XC demonstration, standalone learning experiments, and research extensions for the live DynamicMF agents. The core replay and standalone experiments do not require an LLM or an external API.
 
+**Author’s preface:** [Glassbox Lonk: Is Any of This for Real?](PREFACE.txt) — the original research essay, preserved in full.
+
 ## Contents
 
 - [Run the demo](#run-the-demo)
