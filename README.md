@@ -1,5 +1,7 @@
 ﻿# Glassbox Lonk
 
+Glassbox Lonk is a modular, local-first adaptive multi-agent architecture and experimental framework that combines recurrent state dynamics, experience-dependent learning, modeled affect, semantic association, and executable world environments with transparent telemetry, counterfactual replay, and causal intervention tools. Its primary research objective is to investigate how learned internal representations influence subsequent behavior under controlled, reproducible conditions.
+
 TL;DR ABSTRACT
 
 Key Findings
