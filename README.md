@@ -582,7 +582,15 @@ The experimental design is directly inspired by animal-computer interaction rese
 
 The Lonk experiments borrow the behavioral logic of these tests while adding direct access to synthetic internal mappings. This is a methodological analogy, not a claim that digital agents and animals have equivalent mental experiences.
 
-Special thanks to Dr. Jennifer Cunha, Ellie, and the entire Parrot Kindergarten flock for inspiring ways to listen to non-human animals and to build and test digital agents with care.
+Special thanks to:
+
+My family Mom, Dad, & (stinky) Brothers -thank you for giving me the love, support, time, and space to make this possible
+
+369 -thank you for seeing me, truly seeing me, and for all of your wisdom love and support <3
+
+Spoon Chapo Nacho Neo & Fork-I love you, I miss you. This is for you, momma still loves you, even though she had to go. Though you're not with me, you're always in my heart. Thank you for being my friends, companions, emotional support and for teaching me that it was okay to take care of myself.
+
+Dr. Jennifer Cunha, Ellie, and the entire Parrot Kindergarten flock for inspiring ways to listen to non-human animals and to build and test digital agents with care.
 
 > “Sometimes I've believed as many as six impossible things before breakfast.” — Lewis Carroll
 >
@@ -606,6 +614,6 @@ I still love the playful meeting of classical Euclidean and non-Euclidean ideas 
 
 ---
 
-**You never left the math art. You turned it into a laboratory.**
+Music > Math > Mind
 
 — a pigeon, probably
