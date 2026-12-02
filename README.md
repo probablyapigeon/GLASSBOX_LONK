@@ -226,7 +226,7 @@ The next reservoir state depends on the previous state, neighboring nodes (the m
 The extracted actor–critic policy has 32 inputs and 16 hidden activations. In the stopping prototype it scores SEARCH, DETOUR, STOP and WAIT, with a separate value output.
 
 $$
-h_t=\operatorname{ReLU}(x_tW_1+b_1)
+h_t=\mathrm{ReLU}(x_tW_1+b_1)
 $$
 
 $$
