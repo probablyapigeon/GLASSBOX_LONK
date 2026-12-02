@@ -12,6 +12,8 @@ The project includes a runnable Qwen/Lonk/XC demonstration, standalone learning 
 
 ## Contents
 
+- [Visual Architecture & Research Gallery](#visual-architecture--research-gallery)
+
 - [Run the demo](#run-the-demo)
 - [System architecture](#system-architecture)
 - [The mathematical engine](#the-mathematical-engine)
@@ -23,6 +25,28 @@ The project includes a runnable Qwen/Lonk/XC demonstration, standalone learning 
 - [The next step: spontaneous communication](#the-next-step-spontaneous-communication)
 - [Origins and acknowledgements](#origins-and-acknowledgements)
 - [References](#references)
+
+## Visual Architecture & Research Gallery
+
+Vector illustrations recreated from the modular architecture notes.
+
+### Modular cognitive architecture
+
+![Modular cognitive architecture: runtime, environment, instrumentation and experiments](docs/visuals/architecture-overview.svg)
+
+### Anatomy of a Lonk
+
+![Lonk cognitive subsystems and experience feedback](docs/visuals/agent-anatomy.svg)
+
+### The Lonk Telescope
+
+![The six inspection lenses of the Lonk Telescope](docs/visuals/lonk-telescope.svg)
+
+### Experimental results
+
+![Controlled route-word teaching, navigation and causal intervention results](docs/visuals/experimental-results.svg)
+
+*The architecture figures illustrate the broader research ecosystem; they do not imply that all modules run inside one executable. The results figure summarizes reported controlled experiments.*
 
 ## Run the demo
 
