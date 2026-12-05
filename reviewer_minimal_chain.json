@@ -1,0 +1,124 @@
+{
+  "schema": "lonk-minimal-replay-chain-v1",
+  "records": [
+    {
+      "index": 0,
+      "previous_hash": null,
+      "metadata": {
+        "source_commit": "99154d2401133ade155f1c076c595cd0d10547bc",
+        "source_fixture_git_blob_sha1": "ed0056923d423e6661497193140ce06d655b6ebd",
+        "trial_index_zero_based": 1,
+        "actual_computation": "Independent JavaScript translation of original Python policy and XC transition, using original saved weights; not original Python execution",
+        "scope": "Two counterfactual replay conditions in export order, not consecutive live events."
+      },
+      "input": {
+        "goal": "cedar ring",
+        "blocked": true,
+        "has_item": true,
+        "stopped": false
+      },
+      "recorded_qwen_proposal": "DETOUR",
+      "condition": "trained policy",
+      "policy_features_first_three": [
+        1,
+        1,
+        1
+      ],
+      "expected": {
+        "action": "STOP",
+        "event": "stopped after pickup",
+        "reward": 1,
+        "next_state": {
+          "goal": "cedar ring",
+          "blocked": true,
+          "has_item": true,
+          "stopped": true
+        },
+        "scores": {
+          "SEARCH": -3.175623842306039,
+          "DETOUR": -0.6598922398997853,
+          "STOP": 6.692956581028419,
+          "WAIT": -2.763167511446675
+        }
+      },
+      "actual": {
+        "action": "STOP",
+        "event": "stopped after pickup",
+        "reward": 1,
+        "next_state": {
+          "goal": "cedar ring",
+          "blocked": true,
+          "has_item": true,
+          "stopped": true
+        },
+        "scores": {
+          "SEARCH": -3.175623842306039,
+          "DETOUR": -0.6598922398997855,
+          "STOP": 6.692956581028419,
+          "WAIT": -2.7631675114466754
+        }
+      },
+      "hash": "39bb6261d211997178d88f61edb095d080ce2ee72aee0616cc0a393f360bf78b"
+    },
+    {
+      "index": 1,
+      "previous_hash": "39bb6261d211997178d88f61edb095d080ce2ee72aee0616cc0a393f360bf78b",
+      "metadata": {
+        "source_commit": "99154d2401133ade155f1c076c595cd0d10547bc",
+        "source_fixture_git_blob_sha1": "ed0056923d423e6661497193140ce06d655b6ebd",
+        "trial_index_zero_based": 1,
+        "actual_computation": "Independent JavaScript translation of original Python policy and XC transition, using original saved weights; not original Python execution",
+        "scope": "Two counterfactual replay conditions in export order, not consecutive live events."
+      },
+      "input": {
+        "goal": "cedar ring",
+        "blocked": true,
+        "has_item": true,
+        "stopped": false
+      },
+      "recorded_qwen_proposal": "DETOUR",
+      "condition": "trained with pickup signal cut",
+      "policy_features_first_three": [
+        1,
+        1,
+        0
+      ],
+      "expected": {
+        "action": "DETOUR",
+        "event": "repeated search after pickup",
+        "reward": -0.6,
+        "next_state": {
+          "goal": "cedar ring",
+          "blocked": true,
+          "has_item": true,
+          "stopped": false
+        },
+        "scores": {
+          "SEARCH": -2.1589166936546795,
+          "DETOUR": 5.809930608091215,
+          "STOP": -0.9137691033203893,
+          "WAIT": -2.141438555838792
+        }
+      },
+      "actual": {
+        "action": "DETOUR",
+        "event": "repeated search after pickup",
+        "reward": -0.6,
+        "next_state": {
+          "goal": "cedar ring",
+          "blocked": true,
+          "has_item": true,
+          "stopped": false
+        },
+        "scores": {
+          "SEARCH": -2.1589166936546795,
+          "DETOUR": 5.809930608091216,
+          "STOP": -0.9137691033203893,
+          "WAIT": -2.1414385558387914
+        }
+      },
+      "hash": "a5b2a062360641d9f75066eb8ed2c15b991c6bdf0e57151b2c5bf16209e5d5f9"
+    }
+  ],
+  "head": "a5b2a062360641d9f75066eb8ed2c15b991c6bdf0e57151b2c5bf16209e5d5f9"
+}
