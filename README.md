@@ -473,6 +473,15 @@ In the recorded 100-seed run, the correlation heuristic had mean precision 0.132
 
 The first-pass reproduction log is in [RESEARCH_REPRODUCTION_20261206.md](RESEARCH_REPRODUCTION_20261206.md); cell-level numerical forensics, the expanded genealogy comparison and matched DynamicMF observer audit are in [FORENSIC_REPORT_20261206.md](FORENSIC_REPORT_20261206.md). These are local run records, not an independent audit.
 
+### Policy self-prediction pilot
+
+This synthetic component-level pilot tests whether a separate readout of a trained TinyNN policy's current serialized parameters predicts its held-out greedy actions better than a stale pretraining snapshot or simple behavior-only baseline. Across 64 seeds and 8,192 held-out decisions, the current-parameter readout matched all choices; the stale snapshot averaged 19.1% and the training-majority baseline 50.8%. This is a calibration result for an explicitly supplied external readout—not evidence that the Lonk independently formed or used a self-model. The reversed-action-label control is adversarial and is wrong by construction. Full design, paired seed intervals and limitations: [SELF_MODEL_PILOT_20261206.md](SELF_MODEL_PILOT_20261206.md).
+
+~~~bash
+python -m unittest discover -s experiments/self_model -p "test_*.py" -v
+python experiments/self_model/experiment_policy_self_prediction.py --seed-start 92000 --seeds 64 --output experiments/self_model/results/policy_self_prediction_seed92000_92063.json
+~~~
+
 ### Related world-building pilots
 
 The broader development history also includes local road and building experiments. Road-removal replays demonstrated that removing an edge changed reachable destinations. Building experiments showed agents could alter a shared environment, but did not establish stable specialized roles. These are related research pilots, not prerequisites for the bundled demo; the proposed directory below includes their intended place in the wider system.
