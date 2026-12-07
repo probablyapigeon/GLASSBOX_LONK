@@ -1,0 +1,3 @@
+# Scientific records are byte-sensitive evidence. Do not normalize their line endings.
+forensics/results_20261206/** -text
+experiments/epistemic_genealogy/results_seed804_903.csv -text

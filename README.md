@@ -460,6 +460,19 @@ python -X utf8 experiments/route_words/experiment_route_word_hidden_target.py --
 
 Replace the path with your DynamicMF directory. The default save is `jarvis-duo/duo-save.json` within that directory; pass `--save` to select a different file.
 
+### Intervention-based information genealogy (synthetic method probe)
+
+This probe checks whether interventions can recover who learned a claim from whom when ordinary observations are confounded by a shared hidden cause. It generates a known one-parent claim graph, compares an observation-only correlation heuristic with interventions that change one source at a time, and includes a shuffled-source-label negative control.
+
+~~~bash
+python -X utf8 experiments/epistemic_genealogy/experiment_intervention_genealogy.py --seeds 100 --seed-start 804
+python -X utf8 -m unittest discover -s experiments/epistemic_genealogy -v
+~~~
+
+In the recorded 100-seed run, the correlation heuristic had mean precision 0.132 / recall 1.000. Interventions recovered all ancestry links in this generator (mean precision and recall 1.000; false-positive rate 0), while shuffled intervention labels had a mean false-positive rate of 0.116. These numbers validate the analysis on the simulator's known causal structure. They do **not** show that ordinary Lonk conversations contain the same genealogy or that runtime provenance is correct. The generator defines both the ground truth and intervention behavior; thresholds and graph family need broader preregistered stress tests.
+
+The first-pass reproduction log is in [RESEARCH_REPRODUCTION_20261206.md](RESEARCH_REPRODUCTION_20261206.md); cell-level numerical forensics, the expanded genealogy comparison and matched DynamicMF observer audit are in [FORENSIC_REPORT_20261206.md](FORENSIC_REPORT_20261206.md). These are local run records, not an independent audit.
+
 ### Related world-building pilots
 
 The broader development history also includes local road and building experiments. Road-removal replays demonstrated that removing an edge changed reachable destinations. Building experiments showed agents could alter a shared environment, but did not establish stable specialized roles. These are related research pilots, not prerequisites for the bundled demo; the proposed directory below includes their intended place in the wider system.
