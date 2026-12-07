@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\kiers\AppData\Local\Temp\glassbox_research_20261206\extracted\Glassbox_Lonk_Native_Evidence_v1\Glassbox_Lonk_Native_Evidence_v1\data_only.py", line 93, in <module>
+    p=argparse.ArgumentParser(); p.add_argument('folder',type=Path); p.add_argument('--start-anchor',required=True); p.add_argument('--head',required=True); a=p.parse_args(); verify(a.folder,a.start_anchor,a.head)
+                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kiers\AppData\Local\Temp\glassbox_research_20261206\extracted\Glassbox_Lonk_Native_Evidence_v1\Glassbox_Lonk_Native_Evidence_v1\data_only.py", line 52, in verify
+    require(h(initial)==h(start['policy']),'seed initialization mismatch')
+  File "C:\Users\kiers\AppData\Local\Temp\glassbox_research_20261206\extracted\Glassbox_Lonk_Native_Evidence_v1\Glassbox_Lonk_Native_Evidence_v1\data_only.py", line 11, in require
+    if not ok: raise ValueError(msg)
+               ^^^^^^^^^^^^^^^^^^^^^
+ValueError: seed initialization mismatch
