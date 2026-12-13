@@ -1,0 +1,66 @@
+{
+  "source_save_sha256": "d4c71f2b1c990b7f70169b83f5c31703a732b40c035e8a42b75070220f689780",
+  "forced_test_stimulus": "route-word cue and beacon injected in memory; source and listener moves forced before first native tick in both matched arms",
+  "ticks_on": 2,
+  "ticks_off": 2,
+  "full_world_snapshots_equal": true,
+  "behavioral_records_equal": true,
+  "python_rng_state_equal": true,
+  "numpy_rng_state_equal": true,
+  "observer_events": [
+    {
+      "type": "route_word_demonstration",
+      "tick": 10219,
+      "word": "dax",
+      "examples": 1,
+      "candidate_features": [
+        {
+          "exit_room": "The Moss Blanket",
+          "visible_item_val": 50.0,
+          "est_steps": 1,
+          "stranger": false,
+          "familiar": false,
+          "pred_q": 1.2294752838485226
+        },
+        {
+          "exit_room": "The Unreasonable Clearing",
+          "visible_item_val": 50.0,
+          "est_steps": 5,
+          "stranger": false,
+          "familiar": false,
+          "pred_q": 1.1177622411580717
+        }
+      ]
+    }
+  ],
+  "epistemic_events": [
+    {
+      "event": "route_word_epistemic",
+      "tick": 10219,
+      "agent_name": "Plink",
+      "word": "dax",
+      "source_agent_name": "Jarvis",
+      "source_action_observed": true,
+      "provenance_verified": true,
+      "semantic_truth_verified": false,
+      "pre_confidence": 0.5,
+      "post_confidence": 0.6,
+      "status": "investigate",
+      "suggested_exit": null
+    }
+  ],
+  "observer_event_count": 3,
+  "linked_decision_events": [
+    {
+      "observation_id": "rw-9b844092894447e6a3ede4c2047a3d3c-10219-1",
+      "word": "dax",
+      "source_agent_name": "Jarvis",
+      "decision_origin": "The Screaming Meadow",
+      "suggested_exit": null,
+      "actual_exit": "The Unreasonable Clearing",
+      "suggestion_followed": null,
+      "provenance_verified": true,
+      "semantic_truth_verified": false
+    }
+  ]
+}

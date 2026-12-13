@@ -1,0 +1,96 @@
+{
+  "classification": "synthetic structural-causal-model validation; not live Lonk evidence",
+  "limitations": [
+    "known synthetic graph family and interventions; no hidden real-world process",
+    "binary claims and fixed 8% copy noise",
+    "interventions force one stored claim and measure descendants within four ticks",
+    "thresholds are preregistered in code but not tuned on an independent validation set"
+  ],
+  "metrics": {
+    "changing_dependency/early": {
+      "correlation_precision_mean": 0.11013548951048951,
+      "correlation_predicted_pairs_mean": 27.5,
+      "correlation_recall_mean": 1.0,
+      "intervention_false_positive_rate_mean": 0.0,
+      "intervention_precision_mean": 1.0,
+      "intervention_predicted_pairs_mean": 3,
+      "intervention_recall_mean": 1.0,
+      "observations_per_seed": 320,
+      "seeds": 40,
+      "true_ancestry_pairs_mean": 3
+    },
+    "changing_dependency/late": {
+      "correlation_precision_mean": 0.11395167332667333,
+      "correlation_predicted_pairs_mean": 26.55,
+      "correlation_recall_mean": 1.0,
+      "intervention_false_positive_rate_mean": 0.0,
+      "intervention_precision_mean": 1.0,
+      "intervention_predicted_pairs_mean": 3,
+      "intervention_recall_mean": 1.0,
+      "observations_per_seed": 320,
+      "seeds": 40,
+      "true_ancestry_pairs_mean": 3
+    },
+    "delayed_copy/all": {
+      "correlation_precision_mean": 0.0,
+      "correlation_predicted_pairs_mean": 12,
+      "correlation_recall_mean": 0.0,
+      "intervention_false_positive_rate_mean": 0.0,
+      "intervention_precision_mean": 1.0,
+      "intervention_predicted_pairs_mean": 3,
+      "intervention_recall_mean": 1.0,
+      "observations_per_seed": 640,
+      "seeds": 40,
+      "true_ancestry_pairs_mean": 3
+    },
+    "direct_copy/all": {
+      "correlation_precision_mean": 0.1125412087912088,
+      "correlation_predicted_pairs_mean": 26.85,
+      "correlation_recall_mean": 1.0,
+      "intervention_false_positive_rate_mean": 0.0,
+      "intervention_precision_mean": 1.0,
+      "intervention_predicted_pairs_mean": 3,
+      "intervention_recall_mean": 1.0,
+      "observations_per_seed": 640,
+      "seeds": 40,
+      "true_ancestry_pairs_mean": 3
+    },
+    "independent_corroboration/all": {
+      "correlation_precision_mean": 0.0,
+      "correlation_predicted_pairs_mean": 30,
+      "correlation_recall_mean": 0.0,
+      "intervention_false_positive_rate_mean": 0.0,
+      "intervention_precision_mean": 1.0,
+      "intervention_predicted_pairs_mean": 0,
+      "intervention_recall_mean": 1.0,
+      "observations_per_seed": 640,
+      "seeds": 40,
+      "true_ancestry_pairs_mean": 0
+    },
+    "shared_hidden_cause/all": {
+      "correlation_precision_mean": 0.0,
+      "correlation_predicted_pairs_mean": 30,
+      "correlation_recall_mean": 0.0,
+      "intervention_false_positive_rate_mean": 0.0,
+      "intervention_precision_mean": 1.0,
+      "intervention_predicted_pairs_mean": 0,
+      "intervention_recall_mean": 1.0,
+      "observations_per_seed": 640,
+      "seeds": 40,
+      "true_ancestry_pairs_mean": 0
+    }
+  },
+  "scenario_settings": {
+    "copy_noise": 0.08,
+    "correlation_threshold": 0.5,
+    "episodes_per_seed": 8,
+    "intervention_horizon": 4,
+    "intervention_threshold": 0.5,
+    "nodes": 6,
+    "ticks_per_episode": 80
+  },
+  "seed_range": [
+    1200,
+    1239
+  ]
+}
