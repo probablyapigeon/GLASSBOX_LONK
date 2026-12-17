@@ -1,0 +1,144 @@
+{
+  "seeds": [
+    64700,
+    64763
+  ],
+  "prior": [
+    0.5,
+    0.5
+  ],
+  "slip": 0.1,
+  "threshold": 0.8,
+  "totals": {
+    "decision_aware": {
+      "n": 640,
+      "asks": 256,
+      "correct": 512
+    },
+    "missing_mapping": {
+      "n": 640,
+      "asks": 256,
+      "correct": 448
+    },
+    "budget_random": {
+      "n": 640,
+      "asks": 256,
+      "correct": 482
+    },
+    "no_ask": {
+      "n": 640,
+      "correct": 384,
+      "asks": 0
+    }
+  },
+  "cases": {
+    "decision_aware": {
+      "unknown_conflict": {
+        "n": 128,
+        "asks": 128,
+        "correct": 128
+      },
+      "known_conflict": {
+        "n": 128,
+        "asks": 128,
+        "correct": 128
+      },
+      "same_route_ambiguous": {
+        "n": 128,
+        "asks": 0,
+        "correct": 128
+      },
+      "confident_wrong": {
+        "n": 128,
+        "asks": 0,
+        "correct": 0
+      },
+      "confident_right": {
+        "n": 128,
+        "asks": 0,
+        "correct": 128
+      }
+    },
+    "missing_mapping": {
+      "unknown_conflict": {
+        "n": 128,
+        "asks": 128,
+        "correct": 128
+      },
+      "known_conflict": {
+        "n": 128,
+        "asks": 0,
+        "correct": 64
+      },
+      "same_route_ambiguous": {
+        "n": 128,
+        "asks": 128,
+        "correct": 128
+      },
+      "confident_wrong": {
+        "n": 128,
+        "asks": 0,
+        "correct": 0
+      },
+      "confident_right": {
+        "n": 128,
+        "asks": 0,
+        "correct": 128
+      }
+    },
+    "budget_random": {
+      "unknown_conflict": {
+        "n": 128,
+        "asks": 46,
+        "correct": 87
+      },
+      "known_conflict": {
+        "n": 128,
+        "asks": 38,
+        "correct": 83
+      },
+      "same_route_ambiguous": {
+        "n": 128,
+        "asks": 46,
+        "correct": 128
+      },
+      "confident_wrong": {
+        "n": 128,
+        "asks": 56,
+        "correct": 56
+      },
+      "confident_right": {
+        "n": 128,
+        "asks": 70,
+        "correct": 128
+      }
+    },
+    "no_ask": {
+      "unknown_conflict": {
+        "n": 128,
+        "asks": 0,
+        "correct": 64
+      },
+      "known_conflict": {
+        "n": 128,
+        "asks": 0,
+        "correct": 64
+      },
+      "same_route_ambiguous": {
+        "n": 128,
+        "asks": 0,
+        "correct": 128
+      },
+      "confident_wrong": {
+        "n": 128,
+        "asks": 0,
+        "correct": 0
+      },
+      "confident_right": {
+        "n": 128,
+        "asks": 0,
+        "correct": 128
+      }
+    }
+  }
+}

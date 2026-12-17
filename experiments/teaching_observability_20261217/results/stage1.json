@@ -1,0 +1,27 @@
+{
+  "seeds": [
+    64600,
+    64663
+  ],
+  "hits": {
+    "no_question": 1328,
+    "relevant_question": 2048,
+    "mismatched_question": 1328
+  },
+  "totals": {
+    "no_question": 2048,
+    "relevant_question": 2048,
+    "mismatched_question": 2048
+  },
+  "selection": {
+    "no_question_needed": 19,
+    "no_question_abstains": 45,
+    "no_question_distractor": 0,
+    "relevant_question_needed": 64,
+    "relevant_question_abstains": 0,
+    "relevant_question_distractor": 0,
+    "mismatched_question_needed": 19,
+    "mismatched_question_abstains": 0,
+    "mismatched_question_distractor": 45
+  }
+}

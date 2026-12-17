@@ -1,0 +1,107 @@
+{
+  "seeds": [
+    64800,
+    64863
+  ],
+  "forks_per_episode": 5,
+  "max_lessons_per_episode": 1,
+  "distinct_examples_per_lesson": 16,
+  "results": {
+    "observed_feedback": {
+      "wrong": {
+        "correct": [
+          0,
+          64,
+          64,
+          64,
+          64
+        ],
+        "lessons": 64,
+        "requests": 0
+      },
+      "right": {
+        "correct": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "lessons": 0,
+        "requests": 0
+      }
+    },
+    "hidden_feedback": {
+      "wrong": {
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lessons": 0,
+        "requests": 0
+      },
+      "right": {
+        "correct": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "lessons": 0,
+        "requests": 0
+      }
+    },
+    "inverted_feedback": {
+      "wrong": {
+        "correct": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lessons": 0,
+        "requests": 0
+      },
+      "right": {
+        "correct": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "lessons": 64,
+        "requests": 0
+      }
+    },
+    "self_feedback": {
+      "wrong": {
+        "correct": [
+          0,
+          0,
+          64,
+          64,
+          64
+        ],
+        "lessons": 64,
+        "requests": 64
+      },
+      "right": {
+        "correct": [
+          64,
+          64,
+          64,
+          64,
+          64
+        ],
+        "lessons": 0,
+        "requests": 0
+      }
+    }
+  }
+}
