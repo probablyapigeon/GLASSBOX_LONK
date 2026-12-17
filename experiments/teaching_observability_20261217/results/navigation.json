@@ -1,0 +1,25 @@
+{
+  "seeds": [
+    64500,
+    64563
+  ],
+  "hits": {
+    "truthful_log": 1280,
+    "swapped_log": 1024,
+    "random_candidate": 1360,
+    "stock_direct_access": 1472,
+    "no_teaching": 1024
+  },
+  "totals": {
+    "truthful_log": 2048,
+    "swapped_log": 2048,
+    "random_candidate": 2048,
+    "stock_direct_access": 2048,
+    "no_teaching": 2048
+  },
+  "selection": {
+    "selection_flip": 16,
+    "truthful_abstains": 48,
+    "truthful_selects_needed": 16
+  }
+}
